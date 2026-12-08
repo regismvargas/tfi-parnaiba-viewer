@@ -1,0 +1,1950 @@
+{
+  "project_name": "TFI Aeroporto de Parnaiba",
+  "variant": "canopus_parnaiba_v2_nuno_dwg",
+  "ai_policy": "assets_only",
+  "audit_status": "PASS",
+  "violations_count": 0,
+  "ortho_ground": {
+    "file": "ortho_ground.jpg",
+    "x_min": -1749.861,
+    "x_max": 1890.139,
+    "y_min": -897.36,
+    "y_max": 892.64
+  },
+  "cameras": [
+    {
+      "id": "A-f1-overview-hero",
+      "name": "Vista Aerea Geral (Pista, Solar, Reserva Logistica e Sites 1-3)",
+      "role": "aerial",
+      "location_m": [
+        180.0,
+        -1080.0,
+        340.0
+      ],
+      "target_m": [
+        260.0,
+        80.0,
+        2.0
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "08:15",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 78.0,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "samples": 128,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "closed",
+      "explode_height_m": 14.0
+    },
+    {
+      "id": "A-f2-site2-aerial",
+      "name": "Vista Aerea DC Site 2 (7 Modulos M3-M9, Subestacao e Canal)",
+      "role": "aerial",
+      "location_m": [
+        920.0,
+        -560.0,
+        210.0
+      ],
+      "target_m": [
+        880.0,
+        10.0,
+        4.0
+      ],
+      "lens_mm": 45.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "08:30",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 80.0,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "samples": 128,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "closed",
+      "explode_height_m": 14.0
+    },
+    {
+      "id": "A-f3-site1-aerial",
+      "name": "Vista Aerea DC Site 1, SE Oeste Ampliada e Hangares",
+      "role": "aerial",
+      "location_m": [
+        -560.0,
+        -760.0,
+        185.0
+      ],
+      "target_m": [
+        -520.0,
+        -370.0,
+        4.0
+      ],
+      "lens_mm": 42.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "08:00",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 75.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 64,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "closed",
+      "explode_height_m": 14.0
+    },
+    {
+      "id": "A-f4-closeup-detail",
+      "name": "Close-Up Aereo de Detalhes (Modulo Flagship M3 e Patios MEP)",
+      "role": "hero",
+      "location_m": [
+        715.0,
+        -135.0,
+        48.0
+      ],
+      "target_m": [
+        638.0,
+        -45.0,
+        3.5
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "07:40",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 74.0,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "samples": 128,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "closed",
+      "explode_height_m": 14.0
+    },
+    {
+      "id": "A-f5-cutaway-roof-off",
+      "name": "Vista Sem Telhado (Interior Hall M3, 3 Pods e MEP)",
+      "role": "hero",
+      "location_m": [
+        672.0,
+        -98.0,
+        42.0
+      ],
+      "target_m": [
+        626.0,
+        -52.0,
+        2.0
+      ],
+      "lens_mm": 52.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "09:15",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 82.0,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "samples": 128,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "roof_off",
+      "explode_height_m": 14.0
+    },
+    {
+      "id": "A-f6-exploded-iso",
+      "name": "Vista Explodida Isometrica (Telhado +14m sobre M3)",
+      "role": "hero",
+      "location_m": [
+        735.0,
+        -155.0,
+        72.0
+      ],
+      "target_m": [
+        632.0,
+        -48.0,
+        6.0
+      ],
+      "lens_mm": 75.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "08:45",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 80.0,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "samples": 128,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "exploded",
+      "explode_height_m": 14.0
+    },
+    {
+      "id": "A-top-engineering",
+      "name": "Ortogonal de Engenharia (Concessao Completa)",
+      "role": "top_down",
+      "location_m": [
+        260.0,
+        60.0,
+        2250.0
+      ],
+      "target_m": [
+        260.0,
+        60.1,
+        0.0
+      ],
+      "lens_mm": 48.0,
+      "sensor_width_mm": 65.0,
+      "sun_date": "2026-10-20",
+      "sun_time_local": "09:30",
+      "sun_elevation_override_deg": null,
+      "sun_azimuth_deg": 85.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "samples": 32,
+      "exposure_ev": 0.0,
+      "cutaway_mode": "closed",
+      "explode_height_m": 14.0
+    }
+  ],
+  "components": [
+    {
+      "id": "runway_10_28",
+      "name": "Pista 10/28 (OSM 2500 x 45 m)",
+      "kind": "runway",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "RUNWAY",
+      "color_hex": "#26292E",
+      "height_m": 0.25,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 112500.0,
+      "area_ha": 11.25,
+      "centroid_xy": [
+        0.0,
+        0.0
+      ],
+      "bbox_xy": [
+        -1206.943,
+        -369.253,
+        1206.943,
+        369.253
+      ],
+      "polygon_xy": [
+        [
+          -1194.428,
+          -369.253
+        ],
+        [
+          1206.943,
+          326.029
+        ],
+        [
+          1194.428,
+          369.253
+        ],
+        [
+          -1206.943,
+          -326.029
+        ]
+      ],
+      "metadata": {
+        "source": "OSM aeroway=runway"
+      }
+    },
+    {
+      "id": "runway_no_build_strip",
+      "name": "Faixa Nao Edificavel 150 m (Pista 10/28)",
+      "kind": "no_build_strip",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "NO_BUILD",
+      "color_hex": "#DC2626",
+      "height_m": 0.05,
+      "elevation_m": 0.0,
+      "rotation_deg": 0.0,
+      "area_m2": 991676.68,
+      "area_ha": 99.1677,
+      "centroid_xy": [
+        0.02,
+        0.04
+      ],
+      "bbox_xy": [
+        -1428.454,
+        -565.362,
+        1428.51,
+        565.439
+      ],
+      "polygon_xy": [
+        [
+          -1332.507,
+          -565.362
+        ],
+        [
+          1428.51,
+          234.055
+        ],
+        [
+          1332.555,
+          565.439
+        ],
+        [
+          -1428.454,
+          -233.966
+        ]
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "airport_apron_existing",
+      "name": "Patio de Aeronaves Existente",
+      "kind": "road",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "AIRPORT_CONTEXT",
+      "color_hex": "#4B5563",
+      "height_m": 0.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 36000.0,
+      "area_ha": 3.6,
+      "centroid_xy": [
+        1.9,
+        -150.4
+      ],
+      "bbox_xy": [
+        -184.904,
+        -248.488,
+        188.704,
+        -52.312
+      ],
+      "polygon_xy": [
+        [
+          -157.093,
+          -248.488
+        ],
+        [
+          188.704,
+          -148.367
+        ],
+        [
+          160.893,
+          -52.312
+        ],
+        [
+          -184.904,
+          -152.433
+        ]
+      ],
+      "metadata": {
+        "source": "Aeroporto de Parnaiba existente"
+      }
+    },
+    {
+      "id": "airport_taxiway_existing",
+      "name": "Taxiway Existente",
+      "kind": "road",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "AIRPORT_CONTEXT",
+      "color_hex": "#4B5563",
+      "height_m": 0.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 2368.0,
+      "area_ha": 0.2368,
+      "centroid_xy": [
+        -22.29,
+        -66.84
+      ],
+      "bbox_xy": [
+        -47.949,
+        -106.83,
+        3.369,
+        -26.85
+      ],
+      "polygon_xy": [
+        [
+          -27.369,
+          -106.83
+        ],
+        [
+          3.369,
+          -97.93
+        ],
+        [
+          -17.211,
+          -26.85
+        ],
+        [
+          -47.949,
+          -35.75
+        ]
+      ],
+      "metadata": {
+        "source": "Aeroporto de Parnaiba existente"
+      }
+    },
+    {
+      "id": "airport_terminal_existing",
+      "name": "Terminal de Passageiros e Torre Existentes",
+      "kind": "utility",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "AIRPORT_CONTEXT",
+      "color_hex": "#94A3B8",
+      "height_m": 8.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 0.0,
+      "area_m2": 1296.25,
+      "area_ha": 0.1296,
+      "centroid_xy": [
+        11.206,
+        -222.298
+      ],
+      "bbox_xy": [
+        -20.8,
+        -240.4,
+        43.2,
+        -204.2
+      ],
+      "polygon_xy": [
+        [
+          -20.8,
+          -219.7
+        ],
+        [
+          -15.9,
+          -238.1
+        ],
+        [
+          -15.3,
+          -240.4
+        ],
+        [
+          43.2,
+          -224.9
+        ],
+        [
+          42.1,
+          -220.7
+        ],
+        [
+          37.7,
+          -204.2
+        ]
+      ],
+      "metadata": {
+        "source": "OSM terminal"
+      }
+    },
+    {
+      "id": "hangars_no_use_zone",
+      "name": "Area de Hangares Privados (Nao Utilizavel)",
+      "kind": "no_build_strip",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "HANGARS_NO_USE",
+      "color_hex": "#9333EA",
+      "height_m": 0.05,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 10125.0,
+      "area_ha": 1.0125,
+      "centroid_xy": [
+        -206.06,
+        -286.1
+      ],
+      "bbox_xy": [
+        -281.326,
+        -340.893,
+        -130.794,
+        -231.307
+      ],
+      "polygon_xy": [
+        [
+          -260.468,
+          -340.893
+        ],
+        [
+          -130.794,
+          -303.348
+        ],
+        [
+          -151.652,
+          -231.307
+        ],
+        [
+          -281.326,
+          -268.852
+        ]
+      ],
+      "metadata": {
+        "note": "Area de hangares existentes a oeste do terminal proibida para implantacao TFI conforme marca do Sponsor"
+      }
+    },
+    {
+      "id": "substation_existing_west",
+      "name": "Subestacao Atual do Aeroporto (Oeste)",
+      "kind": "utility",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "AIRPORT_CONTEXT",
+      "color_hex": "#64748B",
+      "height_m": 4.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 784.0,
+      "area_ha": 0.0784,
+      "centroid_xy": [
+        -782.28,
+        -426.38
+      ],
+      "bbox_xy": [
+        -799.621,
+        -443.721,
+        -764.939,
+        -409.039
+      ],
+      "polygon_xy": [
+        [
+          -791.834,
+          -443.721
+        ],
+        [
+          -764.939,
+          -435.934
+        ],
+        [
+          -772.726,
+          -409.039
+        ],
+        [
+          -799.621,
+          -416.826
+        ]
+      ],
+      "metadata": {
+        "note": "Subestacao atual localizada no setor oeste junto a Av. Padre Raimundo Jose Vieira (circulo amarelo do Sponsor)"
+      }
+    },
+    {
+      "id": "drainage_channel_site2",
+      "name": "Canal Natural de Drenagem (Site 2)",
+      "kind": "utility",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "DRAINAGE_CHANNEL",
+      "color_hex": "#0EA5E9",
+      "height_m": 0.08,
+      "elevation_m": 0.0,
+      "rotation_deg": 24.0,
+      "area_m2": 5880.0,
+      "area_ha": 0.588,
+      "centroid_xy": [
+        989.0,
+        0.06
+      ],
+      "bbox_xy": [
+        933.503,
+        -101.557,
+        1044.497,
+        101.677
+      ],
+      "polygon_xy": [
+        [
+          1018.918,
+          -101.557
+        ],
+        [
+          1044.497,
+          -90.168
+        ],
+        [
+          959.082,
+          101.677
+        ],
+        [
+          933.503,
+          90.288
+        ]
+      ],
+      "metadata": {
+        "note": "Canal de drenagem natural visivel em satelite que separa o bloco oeste (M3-M6) do bloco leste (M7-M9) no DC Site 2"
+      }
+    },
+    {
+      "id": "logistics_reserve_parcel",
+      "name": "Reserva Armazens de Logistica (Nuno)",
+      "kind": "parcel",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "LOGISTICS_RESERVE",
+      "color_hex": "#F59E0B",
+      "height_m": 0.02,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 64000.0,
+      "area_ha": 6.4,
+      "centroid_xy": [
+        409.26,
+        -173.0
+      ],
+      "bbox_xy": [
+        227.761,
+        -313.553,
+        590.759,
+        -32.447
+      ],
+      "polygon_xy": [
+        [
+          283.384,
+          -313.553
+        ],
+        [
+          590.759,
+          -224.557
+        ],
+        [
+          535.136,
+          -32.447
+        ],
+        [
+          227.761,
+          -121.443
+        ]
+      ],
+      "metadata": {
+        "note": "Bloco reservado para armazens logisticos apos o taxiway conforme audio do Nuno"
+      }
+    },
+    {
+      "id": "dc_site_1_parcel",
+      "name": "DC Site 1 - Fase 1 (2 modulos, 5,2 MW IT)",
+      "kind": "parcel",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "PARCEL",
+      "color_hex": "#EF4444",
+      "height_m": 0.02,
+      "elevation_m": 0.0,
+      "rotation_deg": 0.0,
+      "area_m2": 62177.86,
+      "area_ha": 6.2178,
+      "centroid_xy": [
+        -546.776,
+        -388.555
+      ],
+      "bbox_xy": [
+        -960.18,
+        -495.65,
+        -239.74,
+        -260.3
+      ],
+      "polygon_xy": [
+        [
+          -960.18,
+          -459.15
+        ],
+        [
+          -273.39,
+          -260.3
+        ],
+        [
+          -239.74,
+          -376.53
+        ],
+        [
+          -508.62,
+          -436.68
+        ],
+        [
+          -949.62,
+          -495.65
+        ]
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "dc_site_2_parcel",
+      "name": "DC Site 2 - Fases 2 e 3 (7 modulos, 18,3 MW IT)",
+      "kind": "parcel",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "PARCEL",
+      "color_hex": "#0284C7",
+      "height_m": 0.02,
+      "elevation_m": 0.0,
+      "rotation_deg": 0.0,
+      "area_m2": 158488.91,
+      "area_ha": 15.8489,
+      "centroid_xy": [
+        956.242,
+        -2.49
+      ],
+      "bbox_xy": [
+        552.54,
+        -223.8,
+        1407.6,
+        217.14
+      ],
+      "polygon_xy": [
+        [
+          552.54,
+          -20.65
+        ],
+        [
+          1373.81,
+          217.14
+        ],
+        [
+          1407.6,
+          100.43
+        ],
+        [
+          1017.65,
+          -98.88
+        ],
+        [
+          611.36,
+          -223.8
+        ]
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "dc_site_3_parcel",
+      "name": "DC Site 3 - Opcao de Crescimento (4 modulos, 10,5 MW IT)",
+      "kind": "parcel",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "PARCEL",
+      "color_hex": "#F43F5E",
+      "height_m": 0.02,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 54600.0,
+      "area_ha": 5.46,
+      "centroid_xy": [
+        1145.44,
+        628.35
+      ],
+      "bbox_xy": [
+        938.665,
+        506.88,
+        1352.215,
+        749.82
+      ],
+      "polygon_xy": [
+        [
+          977.601,
+          506.88
+        ],
+        [
+          1352.215,
+          615.344
+        ],
+        [
+          1313.279,
+          749.82
+        ],
+        [
+          938.665,
+          641.356
+        ]
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "solar_existing_west",
+      "name": "Usina Solar Existente (Bloco Oeste, 5 MWp total)",
+      "kind": "solar_block",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "SOLAR",
+      "color_hex": "#15803D",
+      "height_m": 2.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 0.0,
+      "area_m2": 21185.37,
+      "area_ha": 2.1185,
+      "centroid_xy": [
+        -727.705,
+        87.32
+      ],
+      "bbox_xy": [
+        -836.881,
+        23.646,
+        -618.858,
+        153.605
+      ],
+      "polygon_xy": [
+        [
+          -726.826,
+          23.683
+        ],
+        [
+          -624.886,
+          53.615
+        ],
+        [
+          -618.863,
+          57.694
+        ],
+        [
+          -618.858,
+          59.686
+        ],
+        [
+          -620.838,
+          67.664
+        ],
+        [
+          -654.888,
+          149.69
+        ],
+        [
+          -656.886,
+          151.688
+        ],
+        [
+          -662.891,
+          153.588
+        ],
+        [
+          -668.902,
+          153.605
+        ],
+        [
+          -716.885,
+          151.64
+        ],
+        [
+          -778.817,
+          137.646
+        ],
+        [
+          -834.872,
+          115.665
+        ],
+        [
+          -836.881,
+          113.678
+        ],
+        [
+          -828.825,
+          89.63
+        ],
+        [
+          -810.812,
+          43.632
+        ],
+        [
+          -804.842,
+          29.665
+        ],
+        [
+          -802.844,
+          27.666
+        ],
+        [
+          -790.833,
+          23.646
+        ]
+      ],
+      "metadata": {
+        "capacity_mwp": 2.5,
+        "tilt_deg": 10.0,
+        "pitch_m": 7.5,
+        "status": "existente_2026"
+      }
+    },
+    {
+      "id": "solar_existing_east",
+      "name": "Usina Solar Existente (Bloco Leste, 5 MWp total)",
+      "kind": "solar_block",
+      "movable": false,
+      "parent_parcel": null,
+      "layer": "SOLAR",
+      "color_hex": "#15803D",
+      "height_m": 2.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 0.0,
+      "area_m2": 20740.87,
+      "area_ha": 2.0741,
+      "centroid_xy": [
+        -543.087,
+        142.097
+      ],
+      "bbox_xy": [
+        -646.915,
+        67.606,
+        -430.872,
+        209.666
+      ],
+      "polygon_xy": [
+        [
+          -600.913,
+          67.606
+        ],
+        [
+          -588.891,
+          67.682
+        ],
+        [
+          -514.808,
+          87.619
+        ],
+        [
+          -486.845,
+          95.621
+        ],
+        [
+          -434.908,
+          117.614
+        ],
+        [
+          -432.899,
+          119.601
+        ],
+        [
+          -430.877,
+          125.684
+        ],
+        [
+          -430.872,
+          127.677
+        ],
+        [
+          -436.843,
+          141.644
+        ],
+        [
+          -446.909,
+          163.595
+        ],
+        [
+          -452.903,
+          169.59
+        ],
+        [
+          -464.896,
+          179.589
+        ],
+        [
+          -514.902,
+          209.626
+        ],
+        [
+          -528.817,
+          209.666
+        ],
+        [
+          -546.856,
+          207.614
+        ],
+        [
+          -564.9,
+          203.681
+        ],
+        [
+          -618.818,
+          189.664
+        ],
+        [
+          -640.881,
+          181.646
+        ],
+        [
+          -642.891,
+          179.659
+        ],
+        [
+          -646.915,
+          173.692
+        ],
+        [
+          -646.81,
+          171.588
+        ],
+        [
+          -604.903,
+          73.596
+        ]
+      ],
+      "metadata": {
+        "capacity_mwp": 2.5,
+        "tilt_deg": 10.0,
+        "pitch_m": 7.5,
+        "status": "existente_2026"
+      }
+    },
+    {
+      "id": "solar_new_1",
+      "name": "Usina Solar Nova 1 (5 MWp)",
+      "kind": "solar_block",
+      "movable": true,
+      "parent_parcel": null,
+      "layer": "SOLAR",
+      "color_hex": "#2563EB",
+      "height_m": 2.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 72250.0,
+      "area_ha": 7.225,
+      "centroid_xy": [
+        -202.95,
+        251.48
+      ],
+      "bbox_xy": [
+        -430.706,
+        110.734,
+        24.806,
+        392.226
+      ],
+      "polygon_xy": [
+        [
+          -383.427,
+          110.734
+        ],
+        [
+          24.806,
+          228.932
+        ],
+        [
+          -22.473,
+          392.226
+        ],
+        [
+          -430.706,
+          274.028
+        ]
+      ],
+      "metadata": {
+        "capacity_mwp": 5.0,
+        "tables": 144,
+        "tilt_deg": 10.0,
+        "pitch_m": 9.0
+      }
+    },
+    {
+      "id": "solar_new_2",
+      "name": "Usina Solar Nova 2 (5 MWp)",
+      "kind": "solar_block",
+      "movable": true,
+      "parent_parcel": null,
+      "layer": "SOLAR",
+      "color_hex": "#2563EB",
+      "height_m": 2.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 72250.0,
+      "area_ha": 7.225,
+      "centroid_xy": [
+        219.7,
+        373.85
+      ],
+      "bbox_xy": [
+        -8.056,
+        233.104,
+        447.456,
+        514.596
+      ],
+      "polygon_xy": [
+        [
+          39.223,
+          233.104
+        ],
+        [
+          447.456,
+          351.302
+        ],
+        [
+          400.177,
+          514.596
+        ],
+        [
+          -8.056,
+          396.398
+        ]
+      ],
+      "metadata": {
+        "capacity_mwp": 5.0,
+        "tables": 144,
+        "tilt_deg": 10.0,
+        "pitch_m": 9.0
+      }
+    },
+    {
+      "id": "solar_new_3",
+      "name": "Usina Solar Nova 3 (5 MWp)",
+      "kind": "solar_block",
+      "movable": true,
+      "parent_parcel": null,
+      "layer": "SOLAR",
+      "color_hex": "#2563EB",
+      "height_m": 2.2,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 72250.0,
+      "area_ha": 7.225,
+      "centroid_xy": [
+        642.34,
+        496.22
+      ],
+      "bbox_xy": [
+        414.584,
+        355.474,
+        870.096,
+        636.966
+      ],
+      "polygon_xy": [
+        [
+          461.863,
+          355.474
+        ],
+        [
+          870.096,
+          473.672
+        ],
+        [
+          822.817,
+          636.966
+        ],
+        [
+          414.584,
+          518.768
+        ]
+      ],
+      "metadata": {
+        "capacity_mwp": 5.0,
+        "tables": 144,
+        "tilt_deg": 10.0,
+        "pitch_m": 9.0
+      }
+    },
+    {
+      "id": "dc_m1",
+      "name": "Modulo DC M1 - Site 1 Fase 1",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_1_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        -449.27,
+        -361.2
+      ],
+      "bbox_xy": [
+        -514.078,
+        -419.781,
+        -384.462,
+        -302.619
+      ],
+      "polygon_xy": [
+        [
+          -488.912,
+          -419.781
+        ],
+        [
+          -384.462,
+          -389.539
+        ],
+        [
+          -409.628,
+          -302.619
+        ],
+        [
+          -514.078,
+          -332.861
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 1",
+        "phase": "Fase 1"
+      }
+    },
+    {
+      "id": "dc_m2",
+      "name": "Modulo DC M2 - Site 1 Fase 1",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_1_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        -329.33,
+        -329.59
+      ],
+      "bbox_xy": [
+        -394.138,
+        -388.171,
+        -264.522,
+        -271.009
+      ],
+      "polygon_xy": [
+        [
+          -368.972,
+          -388.171
+        ],
+        [
+          -264.522,
+          -357.929
+        ],
+        [
+          -289.688,
+          -271.009
+        ],
+        [
+          -394.138,
+          -301.251
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 1",
+        "phase": "Fase 1"
+      }
+    },
+    {
+      "id": "dc_m3",
+      "name": "Modulo DC M3 - Site 2 Fase 2 Hero",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        637.65,
+        -44.93
+      ],
+      "bbox_xy": [
+        572.842,
+        -103.511,
+        702.458,
+        13.651
+      ],
+      "polygon_xy": [
+        [
+          598.008,
+          -103.511
+        ],
+        [
+          702.458,
+          -73.269
+        ],
+        [
+          677.292,
+          13.651
+        ],
+        [
+          572.842,
+          -16.591
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 2"
+      }
+    },
+    {
+      "id": "dc_m4",
+      "name": "Modulo DC M4 - Site 2 Fase 2",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        756.57,
+        -10.5
+      ],
+      "bbox_xy": [
+        691.762,
+        -69.081,
+        821.378,
+        48.081
+      ],
+      "polygon_xy": [
+        [
+          716.928,
+          -69.081
+        ],
+        [
+          821.378,
+          -38.839
+        ],
+        [
+          796.212,
+          48.081
+        ],
+        [
+          691.762,
+          17.839
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 2"
+      }
+    },
+    {
+      "id": "dc_m5",
+      "name": "Modulo DC M5 - Site 2 Fase 2",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        875.48,
+        23.93
+      ],
+      "bbox_xy": [
+        810.672,
+        -34.651,
+        940.288,
+        82.511
+      ],
+      "polygon_xy": [
+        [
+          835.838,
+          -34.651
+        ],
+        [
+          940.288,
+          -4.409
+        ],
+        [
+          915.122,
+          82.511
+        ],
+        [
+          810.672,
+          52.269
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 2"
+      }
+    },
+    {
+      "id": "dc_m6",
+      "name": "Modulo DC M6 - Site 2 Fase 2",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        666.99,
+        -146.27
+      ],
+      "bbox_xy": [
+        602.182,
+        -204.851,
+        731.798,
+        -87.689
+      ],
+      "polygon_xy": [
+        [
+          627.348,
+          -204.851
+        ],
+        [
+          731.798,
+          -174.609
+        ],
+        [
+          706.632,
+          -87.689
+        ],
+        [
+          602.182,
+          -117.931
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 2"
+      }
+    },
+    {
+      "id": "dc_m7",
+      "name": "Modulo DC M7 - Site 2 Fase 3",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1070.86,
+        80.5
+      ],
+      "bbox_xy": [
+        1006.052,
+        21.919,
+        1135.668,
+        139.081
+      ],
+      "polygon_xy": [
+        [
+          1031.218,
+          21.919
+        ],
+        [
+          1135.668,
+          52.161
+        ],
+        [
+          1110.502,
+          139.081
+        ],
+        [
+          1006.052,
+          108.839
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 3"
+      }
+    },
+    {
+      "id": "dc_m8",
+      "name": "Modulo DC M8 - Site 2 Fase 3",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1189.78,
+        114.93
+      ],
+      "bbox_xy": [
+        1124.972,
+        56.349,
+        1254.588,
+        173.511
+      ],
+      "polygon_xy": [
+        [
+          1150.138,
+          56.349
+        ],
+        [
+          1254.588,
+          86.591
+        ],
+        [
+          1229.422,
+          173.511
+        ],
+        [
+          1124.972,
+          143.269
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 3"
+      }
+    },
+    {
+      "id": "dc_m9",
+      "name": "Modulo DC M9 - Site 2 Fase 3",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "DATA_HALL",
+      "color_hex": "#CBD5C0",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1308.69,
+        149.36
+      ],
+      "bbox_xy": [
+        1243.882,
+        90.779,
+        1373.498,
+        207.941
+      ],
+      "polygon_xy": [
+        [
+          1269.048,
+          90.779
+        ],
+        [
+          1373.498,
+          121.021
+        ],
+        [
+          1348.332,
+          207.941
+        ],
+        [
+          1243.882,
+          177.699
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 2",
+        "phase": "Fase 3"
+      }
+    },
+    {
+      "id": "substation_site1_west",
+      "name": "Ampliacao Subestacao Oeste 69/138 kV (Site 1)",
+      "kind": "substation",
+      "movable": true,
+      "parent_parcel": "dc_site_1_parcel",
+      "layer": "SUBSTATION",
+      "color_hex": "#A855F7",
+      "height_m": 5.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 3128.0,
+      "area_ha": 0.3128,
+      "centroid_xy": [
+        -726.39,
+        -421.65
+      ],
+      "bbox_xy": [
+        -765.445,
+        -453.198,
+        -687.335,
+        -390.102
+      ],
+      "polygon_xy": [
+        [
+          -752.652,
+          -453.198
+        ],
+        [
+          -687.335,
+          -434.287
+        ],
+        [
+          -700.128,
+          -390.102
+        ],
+        [
+          -765.445,
+          -409.013
+        ]
+      ],
+      "metadata": {
+        "voltage_kv": 138,
+        "anchor": "substation_existing_west",
+        "serves": "DC Site 1 (Fase 1 - M1 e M2, 5,2 MW IT)",
+        "note": "Ampliacao acoplada a 7 m a leste da subestacao atual do aeroporto"
+      }
+    },
+    {
+      "id": "substation_site2_east",
+      "name": "Subestacao Principal Leste 138 kV (Site 2 e Solar)",
+      "kind": "substation",
+      "movable": true,
+      "parent_parcel": "dc_site_2_parcel",
+      "layer": "SUBSTATION",
+      "color_hex": "#A855F7",
+      "height_m": 5.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 16.1476,
+      "area_m2": 4125.0,
+      "area_ha": 0.4125,
+      "centroid_xy": [
+        801.47,
+        -107.34
+      ],
+      "bbox_xy": [
+        757.801,
+        -144.184,
+        845.139,
+        -70.496
+      ],
+      "polygon_xy": [
+        [
+          773.098,
+          -144.184
+        ],
+        [
+          845.139,
+          -123.326
+        ],
+        [
+          829.842,
+          -70.496
+        ],
+        [
+          757.801,
+          -91.354
+        ]
+      ],
+      "metadata": {
+        "voltage_kv": 138,
+        "serves": "DC Site 2 (Fases 2 e 3 - M3 a M9, 18,3 MW IT) + Site 3 + 3 novas solares (15 MWp)"
+      }
+    },
+    {
+      "id": "dc_g1",
+      "name": "Modulo DC G1 - Site 3 Opcao Crescimento",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_3_parcel",
+      "layer": "GROWTH_OPTION",
+      "color_hex": "#FDA4AF",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 106.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1010.0,
+        589.14
+      ],
+      "bbox_xy": [
+        951.419,
+        524.332,
+        1068.581,
+        653.948
+      ],
+      "polygon_xy": [
+        [
+          1068.581,
+          549.498
+        ],
+        [
+          1038.339,
+          653.948
+        ],
+        [
+          951.419,
+          628.782
+        ],
+        [
+          981.661,
+          524.332
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "growth_option": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 3",
+        "phase": "Opcao Crescimento"
+      }
+    },
+    {
+      "id": "dc_g2",
+      "name": "Modulo DC G2 - Site 3 Opcao Crescimento",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_3_parcel",
+      "layer": "GROWTH_OPTION",
+      "color_hex": "#FDA4AF",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 106.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1100.29,
+        615.28
+      ],
+      "bbox_xy": [
+        1041.709,
+        550.472,
+        1158.871,
+        680.088
+      ],
+      "polygon_xy": [
+        [
+          1158.871,
+          575.638
+        ],
+        [
+          1128.629,
+          680.088
+        ],
+        [
+          1041.709,
+          654.922
+        ],
+        [
+          1071.951,
+          550.472
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "growth_option": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 3",
+        "phase": "Opcao Crescimento"
+      }
+    },
+    {
+      "id": "dc_g3",
+      "name": "Modulo DC G3 - Site 3 Opcao Crescimento",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_3_parcel",
+      "layer": "GROWTH_OPTION",
+      "color_hex": "#FDA4AF",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 106.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1190.58,
+        641.42
+      ],
+      "bbox_xy": [
+        1131.999,
+        576.612,
+        1249.161,
+        706.228
+      ],
+      "polygon_xy": [
+        [
+          1249.161,
+          601.778
+        ],
+        [
+          1218.919,
+          706.228
+        ],
+        [
+          1131.999,
+          681.062
+        ],
+        [
+          1162.241,
+          576.612
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "growth_option": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 3",
+        "phase": "Opcao Crescimento"
+      }
+    },
+    {
+      "id": "dc_g4",
+      "name": "Modulo DC G4 - Site 3 Opcao Crescimento",
+      "kind": "data_hall",
+      "movable": true,
+      "parent_parcel": "dc_site_3_parcel",
+      "layer": "GROWTH_OPTION",
+      "color_hex": "#FDA4AF",
+      "height_m": 7.5,
+      "elevation_m": 0.0,
+      "rotation_deg": 106.1476,
+      "area_m2": 9839.88,
+      "area_ha": 0.984,
+      "centroid_xy": [
+        1280.87,
+        667.56
+      ],
+      "bbox_xy": [
+        1222.289,
+        602.752,
+        1339.451,
+        732.368
+      ],
+      "polygon_xy": [
+        [
+          1339.451,
+          627.918
+        ],
+        [
+          1309.209,
+          732.368
+        ],
+        [
+          1222.289,
+          707.202
+        ],
+        [
+          1252.531,
+          602.752
+        ]
+      ],
+      "metadata": {
+        "architecture": "ref_lc50_3mod_dwg",
+        "plot_inclusive": true,
+        "growth_option": true,
+        "it_mw": 2.616,
+        "pods": 3,
+        "racks_liquid_50kw": 48,
+        "racks_network_12kw": 18,
+        "gensets_dcc2200": 4,
+        "powerpods": 4,
+        "pue_ref": 1.13,
+        "site": "DC Site 3",
+        "phase": "Opcao Crescimento"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>3d-render-CAD Viewer</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; height: 100dvh; overflow: hidden;
+      overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
+      background: #0f172a; color: #e2e8f0;
+    }
+    #canvas-wrap, #canvas-wrap canvas { position: absolute; inset: 0; touch-action: none; }
+    #labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+    .pin-label {
+      position: absolute; pointer-events: auto; cursor: pointer; white-space: nowrap;
+      transform: translate(-50%, -100%);
+      background: rgba(15, 23, 42, 0.88); color: #f8fafc;
+      border: 1px solid #475569; border-left: 3px solid #38bdf8;
+      border-radius: 5px; padding: 2px 6px; font-size: 11px; line-height: 1.25;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+    .pin-label.macro { background: rgba(15, 23, 42, 0.80); font-weight: 600; font-size: 11px; }
+    .pin-label.sub { background: rgba(2, 6, 23, 0.92); font-size: 11px; font-weight: 600; }
+    .pin-label.selected { border-color: #38bdf8; background: rgba(3, 105, 161, 0.95); }
+    #hud-toggle {
+      position: absolute; top: 14px; left: 14px; z-index: 12;
+      background: rgba(15, 23, 42, 0.90); color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; display: none;
+    }
+    #hud {
+      position: absolute; top: 14px; left: 14px; width: 320px; max-height: calc(100vh - 28px);
+      overflow-y: auto; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px);
+      border: 1px solid #334155; border-radius: 10px; padding: 14px; font-size: 13px; z-index: 10;
+    }
+    #hud.collapsed { display: none; }
+    .hud-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    h1 { font-size: 15px; margin: 0 0 6px; color: #f8fafc; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pass { background: #14532d; color: #86efac; }
+    .fail { background: #7f1d1d; color: #fca5a5; }
+    .section { margin-top: 12px; padding-top: 10px; border-top: 1px solid #334155; }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; margin-bottom: 6px; }
+    button {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px;
+      padding: 5px 9px; margin: 2px 3px 2px 0; cursor: pointer; font-size: 12px;
+    }
+    button:hover { background: #334155; border-color: #38bdf8; }
+    button.active { background: #0369a1; border-color: #38bdf8; color: #f8fafc; font-weight: 600; }
+    select {
+      width: 100%; background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+      border-radius: 6px; padding: 5px 7px; font-size: 12px; margin-bottom: 6px;
+    }
+    label { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; font-size: 12px; }
+    input[type=range] { width: 100%; }
+    #inspector { background: #1e293b; border-radius: 6px; padding: 8px; font-family: ui-monospace, monospace; font-size: 11px; white-space: pre-wrap; }
+    #status-bar { position: absolute; bottom: 10px; right: 14px; background: rgba(15,23,42,0.8); padding: 6px 10px; border-radius: 6px; font-size: 11px; color: #94a3b8; }
+    #init-banner {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20;
+      background: rgba(15, 23, 42, 0.94); border: 1px solid #475569; border-radius: 10px;
+      padding: 14px 18px; max-width: calc(100vw - 32px); font-size: 13px; text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    #mobile-bar {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      bottom: max(12px, env(safe-area-inset-bottom)); z-index: 12; display: none;
+      gap: 6px; align-items: center; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
+      border: 1px solid #475569; border-radius: 999px; padding: 6px 10px; max-width: calc(100vw - 16px);
+    }
+    #mobile-bar button, #mobile-bar select {
+      margin: 0; padding: 6px 10px; font-size: 12px; width: auto; flex-shrink: 0; border-radius: 999px;
+    }
+    #mobile-cam-select { max-width: 130px; }
+    #mobile-inspector {
+      position: absolute; left: 12px; right: 12px; bottom: calc(64px + env(safe-area-inset-bottom));
+      z-index: 11; display: none; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px);
+      border: 1px solid #38bdf8; border-radius: 10px; padding: 10px 12px; font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    #mobile-insp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    #mobile-insp-title { font-weight: 700; color: #38bdf8; font-size: 13px; }
+    #mobile-insp-body { color: #e2e8f0; font-size: 11px; white-space: pre-wrap; margin-bottom: 6px; }
+    @media (max-width: 768px) {
+      #hud {
+        top: max(10px, env(safe-area-inset-top)); left: 10px;
+        width: calc(100vw - 20px); max-height: calc(100dvh - 86px - env(safe-area-inset-bottom));
+      }
+      #hud-toggle { display: none !important; }
+      #mobile-bar { display: flex; }
+      #status-bar { display: none; }
+      .pin-label { font-size: 10px; padding: 3px 6px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <noscript>
+    <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#0f172a;color:#f8fafc;z-index:99;text-align:center;">
+      <div style="max-width:420px;background:#1e293b;border:1px solid #38bdf8;border-radius:10px;padding:16px;font-size:14px;line-height:1.45;">
+        O preview interno de arquivos .html locais no WhatsApp/iOS bloqueia JavaScript e WebGL 3D. Abra este visualizador via link HTTPS no Safari/Chrome ou em um navegador no desktop.
+      </div>
+    </div>
+  </noscript>
+  <div id="init-banner">Carregando modelo 3D...</div>
+  <div id="canvas-wrap"></div>
+  <div id="labels-layer"></div>
+  <button id="hud-toggle" title="Abrir painel">Painel</button>
+  <div id="hud">
+    <div class="hud-header">
+      <div>
+        <h1 id="proj-title">3d-render-CAD</h1>
+        <div id="meta-line"></div>
+      </div>
+      <button id="btn-hud-collapse" title="Recolher painel" style="margin:0;padding:3px 7px;font-size:11px;">X</button>
+    </div>
+    <div class="section">
+      <div class="section-title">Navegacao & Foco</div>
+      <select id="focus-select">
+        <option value="">Ir para componente...</option>
+      </select>
+      <div>
+        <button id="btn-zoom-in" title="Aproximar">Zoom +</button>
+        <button id="btn-zoom-out" title="Afastar">Zoom -</button>
+        <button id="btn-focus-sel" title="Focar selecionado">Focar</button>
+        <button id="btn-reset-view" title="Resetar vista (R)">Reset (R)</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Cameras</div>
+      <div id="cam-buttons"></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Corte Arquitetonico / Telhado</div>
+      <div id="cutaway-buttons">
+        <button id="cut-closed" class="active">Fechado</button>
+        <button id="cut-roof-off">Sem Telhado</button>
+        <button id="cut-exploded">Explodida</button>
+      </div>
+      <div style="margin-top:6px;font-size:11px;color:#94a3b8">Elevacao Explodida: <span id="explode-label">14</span> m</div>
+      <input id="explode-slider" type="range" min="4" max="24" step="1" value="14" />
+    </div>
+    <div class="section">
+      <div class="section-title">Drenagem (DC Site 2)</div>
+      <div id="drainage-buttons">
+        <button id="drain-open" class="active">Escavado (Ceu Aberto)</button>
+        <button id="drain-under">Subterraneo (Galeria)</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Rotulos 3D & Subsistemas</div>
+      <label><input id="chk-macro-labels" type="checkbox" checked />Rotulos Campus (Macro)</label>
+      <label><input id="chk-sub-labels" type="checkbox" checked />Rotulos Subsistemas (L)</label>
+    </div>
+    <div class="section">
+      <div class="section-title">Hora do Sol: <span id="sun-label">08:15</span></div>
+      <input id="sun-slider" type="range" min="5.5" max="18.5" step="0.25" value="8.25" />
+    </div>
+    <div class="section">
+      <div class="section-title">Camadas</div>
+      <div id="layer-toggles"></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Inspecao (clique no 3D ou rotulo)</div>
+      <div id="inspector">Clique em qualquer elemento ou subsistema para ver especificacoes e coordenadas.</div>
+    </div>
+  </div>
+  <div id="mobile-inspector">
+    <div id="mobile-insp-head">
+      <span id="mobile-insp-title"></span>
+      <div>
+        <button id="btn-mobile-focus" style="padding:3px 8px;font-size:11px;margin:0 4px 0 0;">Focar</button>
+        <button id="btn-mobile-insp-close" style="padding:3px 7px;font-size:11px;margin:0;">X</button>
+      </div>
+    </div>
+    <div id="mobile-insp-body"></div>
+  </div>
+  <div id="mobile-bar">
+    <button id="btn-mobile-hud">Painel</button>
+    <select id="mobile-cam-select" title="Camera"></select>
+    <button id="btn-mobile-cut">Fechado</button>
+    <button id="btn-mobile-lbl" class="active">Rotulos</button>
+  </div>
+  <div id="status-bar">Duplo clique: focar | Scroll: zoom | Arraste: orbitar | WASD/Setas: mover | Q/E: altitude | T: telhado | L: rotulos</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const wrap = document.getElementById('canvas-wrap');
+    const initBannerEl = document.getElementById('init-banner');
+    const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+    const viewW = () => wrap.clientWidth || window.innerWidth;
+    const viewH = () => wrap.clientHeight || window.innerHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x9ec5e6);
+    scene.fog = new THREE.FogExp2(0xbfd6e8, 0.00014);
+
+    const camera = new THREE.PerspectiveCamera(42, viewW() / viewH(), 1.0, 20000);
+    camera.position.set(0, 650, 950);
+
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch (err) {
+      initBannerEl.textContent = 'WebGL indisponivel neste visualizador. Abra este arquivo ou link HTTPS diretamente no Safari ou Chrome.';
+      throw err;
+    }
+    renderer.setSize(viewW(), viewH());
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.screenSpacePanning = true;
+    controls.zoomToCursor = !isMobile;
+    controls.zoomSpeed = 1.25;
+    controls.rotateSpeed = isMobile ? 0.75 : 1.0;
+    controls.panSpeed = isMobile ? 0.85 : 1.0;
+    controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+    controls.minDistance = 8.0;
+    controls.maxDistance = 4500.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x6b705c, 0.65);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xfff5e4, 2.6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+    sun.shadow.camera.left = -1600;
+    sun.shadow.camera.right = 1600;
+    sun.shadow.camera.top = 1600;
+    sun.shadow.camera.bottom = -1600;
+    sun.shadow.camera.far = 6000;
+    scene.add(sun);
+
+    function updateSun(hourFloat) {
+      const h = Math.floor(hourFloat);
+      const m = Math.round((hourFloat - h) * 60);
+      document.getElementById('sun-label').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+      const norm = (hourFloat - 6.0) / 12.0; // 0 sunrise .. 1 sunset
+      const elev = Math.max(0.05, Math.sin(Math.max(0, Math.min(1, norm)) * Math.PI) * 1.15);
+      const az = (norm - 0.5) * Math.PI * 0.9;
+      sun.position.set(Math.sin(az) * 2000, Math.sin(elev) * 2000, Math.cos(az) * 1200);
+      const isBlue = hourFloat < 6.1 || hourFloat > 17.8;
+      sun.intensity = isBlue ? 0.5 : 2.6;
+      scene.background = new THREE.Color(isBlue ? 0x1e293b : 0x9ec5e6);
+    }
+    updateSun(7.3);
+    document.getElementById('sun-slider').addEventListener('input', (e) => updateSun(parseFloat(e.target.value)));
+
+    const inlineBundle = window.__STANDALONE_BUNDLE__ || null;
+    const siteData = inlineBundle
+      ? inlineBundle.siteData
+      : await fetch('./site_data.json').then(r => r.json());
+    document.getElementById('proj-title').textContent = `${siteData.project_name} (${siteData.variant})`;
+    const badgeCls = siteData.audit_status === 'PASS' ? 'pass' : 'fail';
+    document.getElementById('meta-line').innerHTML =
+      `<span class="badge ${badgeCls}">${siteData.audit_status}</span> ` +
+      `<span style="color:#94a3b8;font-size:12px">IA: ${siteData.ai_policy} | ${siteData.components.length} itens</span>`;
+
+    const hudEl = document.getElementById('hud');
+    const hudToggleBtn = document.getElementById('hud-toggle');
+    if (isMobile) hudEl.classList.add('collapsed');
+    document.getElementById('btn-hud-collapse').onclick = () => {
+      hudEl.classList.add('collapsed');
+      hudToggleBtn.style.display = 'block';
+    };
+    hudToggleBtn.onclick = () => {
+      hudEl.classList.remove('collapsed');
+      hudToggleBtn.style.display = 'none';
+    };
+    document.getElementById('btn-mobile-hud').onclick = () => {
+      hudEl.classList.toggle('collapsed');
+    };
+
+    const SUBSYSTEM_CATALOG = {
+      powerpods_ups: { label: 'PowerPODs / UPS (4x)', spec: '4x PowerPODs: Trafo D,yn11 + UPS TI/Mecanica + bancos de baterias (patio norte)', color: '#93c5fd' },
+      gensets_dcc2200: { label: 'Gensets DCC2200 (4x)', spec: '4x Geradores diesel DCC2200 de 2.200 kW com chamines de exaustao (backup N+1)', color: '#f59e0b' },
+      cooling_towers: { label: 'Torres Liquidas (2x)', spec: '2x Torres de resfriamento liquido circuito fechado (rejeicao de calor liquid cooling)', color: '#38bdf8' },
+      chillers_air: { label: 'Chillers a Ar (4x)', spec: '4x Chillers condensacao a ar para carga termica residual de salas', color: '#67e8f9' },
+      dry_coolers_16fan: { label: 'Dry Coolers 16-Fan (2x)', spec: '2x Dry Coolers de 16 ventiladores para rejeicao seca eficiente', color: '#22d3ee' },
+      cold_tanks: { label: 'Tanques Agua Fria (2x)', spec: '2x Tanques verticais de acumulacao termica (cold storage / ride-through)', color: '#e2e8f0' },
+      pump_house: { label: 'Casa de Bombas / ETA', spec: 'Bombas primarias/secundarias de agua gelada e tratamento de agua', color: '#cbd5e1' },
+      pipes_supply: { label: 'Tubulacao Supply (CHWS)', spec: 'Headers e ponte aerea de suprimento agua fria (CHWS/CWS)', color: '#3b82f6' },
+      pipes_return: { label: 'Tubulacao Return (CHWR)', spec: 'Headers e ponte aerea de retorno agua quente (CHWR/CWR)', color: '#ef4444' },
+      pipe_supports: { label: 'Suportes Tubulacao (Pipe Rack)', spec: 'Porticos metalicos da ponte aerea e espinha de resfriamento', color: '#94a3b8' },
+      interior_racks: { label: '3x Pods TI (66 Racks)', spec: '3 Pods x 872 kW: 48 racks liquidos (50 kW) + 18 racks rede (12 kW) = 2,616 MW IT', color: '#a855f7' },
+      interior_containment: { label: 'Contencao de Corredor', spec: 'Isolamento termico corredor quente/frio nos 3 pods de TI', color: '#93c5fd' },
+      interior_cdu: { label: 'CDUs Direct-to-Chip (12x)', spec: '6 pares de Coolant Distribution Units nas galerias norte e sul', color: '#0ea5e9' },
+      interior_crah: { label: 'CRAHs / Fan Walls (8x)', spec: '8 unidades CRAH / fan walls nas galerias tecnicas norte e sul', color: '#67e8f9' },
+      interior_pdu_busway: { label: 'PDUs + Barramento 2500A', spec: '12 PDUs/switches de ponta de fila + barramentos aereos A/B 2.500 A', color: '#f59e0b' },
+      interior_gas: { label: 'Cilindros de Gas (Incendio)', spec: 'Sala de supressao de incendio por agente limpo (ala sul)', color: '#ef4444' },
+      roof: { label: 'Cobertura / Platibanda', spec: 'Telhado tecnico removivel/explodivel (atalho T)', color: '#cbd5e1' },
+      walls: { label: 'Predio / Escritorios / Doca', spec: 'Envoltorio principal, piso elevado, ala escritorios leste, doca oeste e guarita', color: '#d6d3d1' },
+      road: { label: 'Anel Viario 7 m / Estacionamento', spec: 'Via perimetral 7 m, portaria e 14 vagas', color: '#94a3b8' },
+      gantries: { label: 'Porticos / Barramentos 138kV', spec: 'Estruturas metalicas H-frame e barramentos rigidos 138 kV', color: '#facc15' },
+      transformers: { label: 'Trafos 138/13,8 kV (3x)', spec: '3 transformadores de forca com radiadores e tanque conservador', color: '#fb923c' },
+      breakers: { label: 'Disjuntores / Seccionadoras', spec: 'Conjunto de disjuntores e seccionadoras de manobra 138 kV', color: '#fde047' },
+      bushings: { label: 'Buchas de Porcelana HV', spec: 'Isoladores e buchas de alta tensao 138 kV', color: '#f97316' },
+      control_house: { label: 'Casa de Comando / Rele', spec: 'Sala de protecao, controle, medicao e paineis de media tensao', color: '#e2e8f0' },
+      panels: { label: 'Arranjos Fotovoltaicos', spec: 'Mesas solares inclinadas a 10 deg', color: '#60a5fa' },
+      mounts: { label: 'Estruturas / Estacas FV', spec: 'Pilares metalicos galvanizados de sustentacao das mesas solares', color: '#94a3b8' },
+      equip: { label: 'Equipamentos SE Existente', spec: 'Transformadores e cubiculos da subestacao atual do aeroporto', color: '#fbbf24' },
+      tower: { label: 'Torre de Controle', spec: 'Torre de controle existente do Aeroporto de Parnaiba', color: '#cbd5e1' },
+      open_channel: { label: 'Canal Escavado (Ceu Aberto -1,5 m)', spec: 'Vala de drenagem pluvial escavada com taludes e lamina dagua (menor CAPEX civil)', color: '#0ea5e9' },
+      channel_banks: { label: 'Taludes do Canal de Drenagem', spec: 'Bordas inclinadas com contencao natural/rip-rap (faixa 28 x 210 m)', color: '#84cc16' },
+      underground: { label: 'Galeria Subterranea (Bueiro Celular)', spec: 'Faixa de servidao da macrodrenagem enterrada sob terreno nivelado', color: '#38bdf8' },
+    };
+
+    const compByPrefix = new Map();
+    for (const c of siteData.components) compByPrefix.set(c.id, c);
+
+    const roofMeshes = [];
+    const drainOpenMeshes = [];
+    const drainUnderMeshes = [];
+    let currentDrainMode = 'open';
+    let explodeGuides = null;
+    let currentCutMode = 'closed';
+    let currentExplodeM = 14;
+
+    function setDrainageMode(mode) {
+      currentDrainMode = mode === 'underground' ? 'underground' : 'open';
+      document.getElementById('drain-open').classList.toggle('active', currentDrainMode === 'open');
+      document.getElementById('drain-under').classList.toggle('active', currentDrainMode === 'underground');
+      const layerOn = layerVisible.get('DRAINAGE_CHANNEL') !== false;
+      for (const m of drainOpenMeshes) m.visible = layerOn && (currentDrainMode === 'open');
+      for (const m of drainUnderMeshes) m.visible = layerOn && (currentDrainMode === 'underground');
+    }
+    document.getElementById('drain-open').onclick = () => setDrainageMode('open');
+    document.getElementById('drain-under').onclick = () => setDrainageMode('underground');
+
+    function rebuildExplodeGuides(heightM) {
+      if (explodeGuides) {
+        scene.remove(explodeGuides);
+        explodeGuides.geometry.dispose();
+        explodeGuides.material.dispose();
+        explodeGuides = null;
+      }
+      if (heightM <= 0 || roofMeshes.length === 0) return;
+      const pts = [];
+      const refRoofCorners = [
+        [-34.10, -26.60], [6.60, -26.60], [6.60, 5.60], [-34.10, 5.60]
+      ];
+      for (const rm of roofMeshes) {
+        const meta = compByPrefix.get((rm.name || '').split('__')[0]);
+        if (meta && meta.metadata?.architecture === 'ref_lc50_3mod_dwg') {
+          const cx = meta.centroid_xy[0], cy = meta.centroid_xy[1];
+          for (const [lx, ly] of refRoofCorners) {
+            const p0 = localToWorldThree(cx, cy, meta.rotation_deg, lx, ly, 6.30);
+            const p1 = localToWorldThree(cx, cy, meta.rotation_deg, lx, ly, 6.30 + heightM);
+            pts.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
+          }
+        } else {
+          const box = new THREE.Box3().setFromObject(rm);
+          const y0 = box.min.y - heightM;
+          const y1 = box.min.y;
+          for (const [cx, cz] of [
+            [box.min.x, box.min.z], [box.max.x, box.min.z],
+            [box.max.x, box.max.z], [box.min.x, box.max.z]
+          ]) {
+            pts.push(cx, y0, cz, cx, y1, cz);
+          }
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+      const mat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 });
+      explodeGuides = new THREE.LineSegments(geo, mat);
+      scene.add(explodeGuides);
+    }
+
+    function setCutawayMode(mode, heightM = currentExplodeM) {
+      currentCutMode = mode || 'closed';
+      currentExplodeM = Number(heightM) || 14;
+      document.getElementById('explode-slider').value = String(currentExplodeM);
+      document.getElementById('explode-label').textContent = String(currentExplodeM);
+
+      document.getElementById('cut-closed').classList.toggle('active', currentCutMode === 'closed');
+      document.getElementById('cut-roof-off').classList.toggle('active', currentCutMode === 'roof_off');
+      document.getElementById('cut-exploded').classList.toggle('active', currentCutMode === 'exploded');
+      const mobileCutBtn = document.getElementById('btn-mobile-cut');
+      if (mobileCutBtn) {
+        mobileCutBtn.textContent = currentCutMode === 'roof_off' ? 'Sem Telhado' : (currentCutMode === 'exploded' ? 'Explodida' : 'Fechado');
+        mobileCutBtn.classList.toggle('active', currentCutMode !== 'closed');
+      }
+
+      for (const rm of roofMeshes) {
+        const baseY = rm.userData.baseY ?? 0;
+        if (currentCutMode === 'roof_off') {
+          rm.visible = false;
+          rm.position.y = baseY;
+        } else if (currentCutMode === 'exploded') {
+          rm.visible = true;
+          rm.position.y = baseY + currentExplodeM;
+        } else {
+          rm.visible = true;
+          rm.position.y = baseY;
+        }
+      }
+      if (currentCutMode === 'exploded') {
+        rebuildExplodeGuides(currentExplodeM);
+      } else if (explodeGuides) {
+        scene.remove(explodeGuides);
+        explodeGuides = null;
+      }
+    }
+
+    document.getElementById('cut-closed').onclick = () => setCutawayMode('closed');
+    document.getElementById('cut-roof-off').onclick = () => setCutawayMode('roof_off');
+    document.getElementById('cut-exploded').onclick = () => setCutawayMode('exploded', currentExplodeM);
+    document.getElementById('explode-slider').addEventListener('input', (e) => {
+      currentExplodeM = parseFloat(e.target.value);
+      document.getElementById('explode-label').textContent = String(currentExplodeM);
+      if (currentCutMode === 'exploded') setCutawayMode('exploded', currentExplodeM);
+    });
+
+    let orthoMesh = null;
+    if (siteData.ortho_ground) {
+      const og = siteData.ortho_ground;
+      const orthoSrc = (inlineBundle && inlineBundle.orthoBase64)
+        ? ('data:image/jpeg;base64,' + inlineBundle.orthoBase64)
+        : ('./' + og.file);
+      const tex = new THREE.TextureLoader().load(orthoSrc);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const w = og.x_max - og.x_min;
+      const h = og.y_max - og.y_min;
+      const geo = new THREE.PlaneGeometry(w, h);
+      const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, metalness: 0.0 });
+      orthoMesh = new THREE.Mesh(geo, mat);
+      orthoMesh.rotation.x = -Math.PI / 2;
+      orthoMesh.position.set(0.5 * (og.x_min + og.x_max), 0.01, -0.5 * (og.y_min + og.y_max));
+      orthoMesh.receiveShadow = true;
+      scene.add(orthoMesh);
+    }
+
+    let flyAnim = null;
+    function flyTo(newTarget, newCamPos, durationMs = 650) {
+      flyAnim = {
+        t0: performance.now(),
+        dur: durationMs,
+        sTarget: controls.target.clone(),
+        eTarget: newTarget.clone(),
+        sPos: camera.position.clone(),
+        ePos: newCamPos.clone(),
+      };
+    }
+    controls.addEventListener('start', () => { flyAnim = null; });
+
+    function zoomBy(factor) {
+      const offset = camera.position.clone().sub(controls.target);
+      const len = Math.max(8, Math.min(4500, offset.length() * factor));
+      offset.setLength(len);
+      flyTo(controls.target, controls.target.clone().add(offset), 320);
+    }
+
+    let selectedMeta = null;
+    let selectedPinEl = null;
+    const mobileInspEl = document.getElementById('mobile-inspector');
+    const mobileInspTitleEl = document.getElementById('mobile-insp-title');
+    const mobileInspBodyEl = document.getElementById('mobile-insp-body');
+    document.getElementById('btn-mobile-insp-close').onclick = () => { mobileInspEl.style.display = 'none'; };
+    document.getElementById('btn-mobile-focus').onclick = () => {
+      if (selectedMeta) focusComponent(selectedMeta);
+    };
+
+    function showInspector(m, meshName = '', openMobileCard = false) {
+      selectedMeta = m;
+      const md = m.metadata || {};
+      const lines = [];
+      let subInfo = null;
+      const sepIdx = meshName ? meshName.indexOf('__') : -1;
+      if (sepIdx >= 0) {
+        const subKey = meshName.slice(sepIdx + 2);
+        subInfo = SUBSYSTEM_CATALOG[subKey] || null;
+        if (subInfo) {
+          lines.push(`Subsistema: ${subInfo.label}`);
+          lines.push(`Spec: ${subInfo.spec}`);
+          lines.push('---');
+        }
+      }
+      lines.push(`ID: ${m.id}`);
+      lines.push(`Nome: ${m.name}`);
+      lines.push(`Camada: ${m.layer} (${m.kind})`);
+      lines.push(`Area: ${m.area_ha} ha (${m.area_m2} m2)`);
+      lines.push(`Centro XY: (${m.centroid_xy[0]} m, ${m.centroid_xy[1]} m)`);
+      lines.push(`Altura: ${m.height_m} m | Rot: ${m.rotation_deg} deg`);
+      if (md.site) lines.push(`Site: ${md.site}${md.phase ? ' (' + md.phase + ')' : ''}`);
+      if (md.it_mw) lines.push(`Carga TI: ${md.it_mw} MW (${md.pods} pods, ${md.racks_liquid_50kw + md.racks_network_12kw} racks)`);
+      if (md.capacity_mwp) lines.push(`Solar: ${md.capacity_mwp} MWp`);
+      if (md.note) lines.push(`Nota: ${md.note}`);
+      document.getElementById('inspector').textContent = lines.join('\n');
+
+      if (openMobileCard && hudEl.classList.contains('collapsed')) {
+        mobileInspTitleEl.textContent = subInfo ? `${subInfo.label} (${m.id})` : `${m.id} - ${m.name}`;
+        const mLines = [];
+        if (subInfo) mLines.push(subInfo.spec);
+        mLines.push(`Camada: ${m.layer} | Area: ${m.area_ha} ha`);
+        if (md.it_mw) mLines.push(`TI: ${md.it_mw} MW (${md.pods} pods, ${md.racks_liquid_50kw + md.racks_network_12kw} racks)`);
+        if (md.capacity_mwp) mLines.push(`Solar: ${md.capacity_mwp} MWp`);
+        mobileInspBodyEl.textContent = mLines.join('\n');
+        mobileInspEl.style.display = 'block';
+      }
+    }
+
+    function focusComponent(m) {
+      if (!m) return;
+      showInspector(m);
+      const [minX, minY, maxX, maxY] = m.bbox_xy;
+      const span = Math.max(45, Math.hypot(maxX - minX, maxY - minY));
+      const tgt = new THREE.Vector3(m.centroid_xy[0], Math.max(1.5, m.height_m * 0.4), -m.centroid_xy[1]);
+      const dir = camera.position.clone().sub(controls.target);
+      if (dir.lengthSq() < 1) dir.set(1, 0.7, 1);
+      dir.y = Math.max(dir.y, dir.length() * 0.42);
+      dir.setLength(Math.min(950, Math.max(70, span * 1.35)));
+      flyTo(tgt, tgt.clone().add(dir), 650);
+    }
+
+    const focusSelect = document.getElementById('focus-select');
+    for (const c of siteData.components) {
+      if (c.kind === 'no_build_strip') continue;
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = `[${c.layer}] ${c.id} - ${c.name}`;
+      focusSelect.appendChild(opt);
+    }
+    focusSelect.addEventListener('change', (e) => {
+      const m = compByPrefix.get(e.target.value);
+      if (m) focusComponent(m);
+    });
+    document.getElementById('btn-zoom-in').onclick = () => zoomBy(0.65);
+    document.getElementById('btn-zoom-out').onclick = () => zoomBy(1.50);
+    document.getElementById('btn-focus-sel').onclick = () => {
+      if (selectedMeta) focusComponent(selectedMeta);
+    };
+
+    function applyCameraPreset(cam, btnEl, animate = false) {
+      const nPos = new THREE.Vector3(cam.location_m[0], cam.location_m[2], -cam.location_m[1]);
+      const nTgt = new THREE.Vector3(cam.target_m[0], cam.target_m[2], -cam.target_m[1]);
+      const sw = cam.sensor_width_mm || 65.0;
+      camera.fov = Math.min(75, Math.max(15, 2 * Math.atan(sw / (2 * cam.lens_mm)) * 180 / Math.PI));
+      camera.updateProjectionMatrix();
+      if (animate) {
+        flyTo(nTgt, nPos, 650);
+      } else {
+        flyAnim = null;
+        camera.position.copy(nPos);
+        controls.target.copy(nTgt);
+        controls.update();
+      }
+      setCutawayMode(cam.cutaway_mode || 'closed', cam.explode_height_m ?? 14);
+      for (const b of document.querySelectorAll('#cam-buttons button')) b.classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+      if (mobileCamSel && cam?.id) mobileCamSel.value = cam.id;
+    }
+
+    document.getElementById('btn-reset-view').onclick = () => {
+      if (siteData.cameras.length > 0) {
+        applyCameraPreset(siteData.cameras[0], camWrap.querySelector('button'), true);
+      }
+    };
+
+    // Camera buttons (convert Z-up [x, y, z] -> Three.js Y-up [x, z, -y])
+    const camWrap = document.getElementById('cam-buttons');
+    const mobileCamSel = document.getElementById('mobile-cam-select');
+    for (const cam of siteData.cameras) {
+      const btn = document.createElement('button');
+      btn.textContent = cam.id;
+      btn.title = cam.name || cam.id;
+      btn.onclick = () => applyCameraPreset(cam, btn, true);
+      camWrap.appendChild(btn);
+
+      if (mobileCamSel) {
+        const opt = document.createElement('option');
+        opt.value = cam.id;
+        opt.textContent = cam.id;
+        mobileCamSel.appendChild(opt);
+      }
+    }
+    if (mobileCamSel) {
+      mobileCamSel.addEventListener('change', (e) => {
+        const idx = siteData.cameras.findIndex(c => c.id === e.target.value);
+        if (idx >= 0) {
+          const btn = camWrap.querySelectorAll('button')[idx];
+          applyCameraPreset(siteData.cameras[idx], btn, true);
+        }
+      });
+    }
+    document.getElementById('btn-mobile-cut').onclick = () => {
+      const order = ['closed', 'roof_off', 'exploded'];
+      const next = order[(order.indexOf(currentCutMode) + 1) % order.length];
+      setCutawayMode(next, currentExplodeM);
+    };
+
+    const layerGroups = new Map();
+    const layerVisible = new Map();
+    const pickables = [];
+    let terrainGroundObj = null;
+
+    // 3D floating callout pins (macro campus + detailed subsystem identifiers)
+    const labelsLayerEl = document.getElementById('labels-layer');
+    let showMacroLabels = true;
+    let showSubLabels = true;
+    const chkMacroEl = document.getElementById('chk-macro-labels');
+    const chkSubEl = document.getElementById('chk-sub-labels');
+    const mobileLblBtn = document.getElementById('btn-mobile-lbl');
+    function syncLabelsUi() {
+      chkSubEl.checked = showSubLabels;
+      if (mobileLblBtn) mobileLblBtn.classList.toggle('active', showSubLabels || showMacroLabels);
+    }
+    chkMacroEl.onchange = () => { showMacroLabels = chkMacroEl.checked; syncLabelsUi(); };
+    chkSubEl.onchange = () => { showSubLabels = chkSubEl.checked; syncLabelsUi(); };
+    if (mobileLblBtn) {
+      mobileLblBtn.onclick = () => {
+        const next = !(showSubLabels || showMacroLabels);
+        showSubLabels = next;
+        showMacroLabels = next;
+        chkMacroEl.checked = next;
+        syncLabelsUi();
+      };
+    }
+
+    function localToWorldThree(cx, cy, rotDeg, lx, ly, lz) {
+      const rad = (rotDeg || 0) * Math.PI / 180;
+      const cos = Math.cos(rad), sin = Math.sin(rad);
+      const wx = cx + lx * cos - ly * sin;
+      const wy = cy + lx * sin + ly * cos;
+      return new THREE.Vector3(wx, lz, -wy);
+    }
+
+    const macroLabels = [];
+    const subLabels = [];
+    const detailedCompIds = [];
+
+    function registerPin(arr, meta, pos, text, cls, colorHex, subKey = '', interior = false) {
+      const el = document.createElement('div');
+      el.className = `pin-label ${cls}`;
+      el.style.borderLeftColor = colorHex || '#38bdf8';
+      el.textContent = text;
+      el.style.display = 'none';
+      el.onclick = (ev) => {
+        ev.stopPropagation();
+        if (selectedPinEl) selectedPinEl.classList.remove('selected');
+        el.classList.add('selected');
+        selectedPinEl = el;
+        if (subKey) {
+          showInspector(meta, `${meta.id}__${subKey}`, true);
+        } else {
+          focusComponent(meta);
+        }
+      };
+      labelsLayerEl.appendChild(el);
+      arr.push({
+        el,
+        meta,
+        pos,
+        subKey,
+        interior,
+        approxW: Math.max(54, text.length * 6.5 + 18),
+        approxH: 22,
+      });
+    }
+
+    const MACRO_TEXT_OVERRIDES = {
+      substation_existing_west: 'SE Existente (Aeroporto)',
+      substation_site1_west: 'SE Site 1 (138 kV)',
+      substation_site2_east: 'SE Site 2 (138 kV)',
+      hangars_no_use_zone: 'Hangares (Area Restrita)',
+      logistics_reserve_parcel: 'Reserva Logistica',
+      drainage_channel_site2: 'Canal de Drenagem',
+      airport_terminal_existing: 'Terminal / Torre',
+      solar_existing_west: 'Solar Exist. Oeste',
+      solar_existing_east: 'Solar Exist. Leste',
+    };
+
+    const DC_SUBSYSTEM_ANCHORS = [
+      { key: 'powerpods_ups', text: 'PowerPODs / UPS (4x)', xyz: [-21.0, 22.5, 4.8], interior: false },
+      { key: 'gensets_dcc2200', text: 'Gensets DCC2200 (4x)', xyz: [-1.5, 25.5, 5.8], interior: false },
+      { key: 'cooling_towers', text: 'Torres Liquidas (2x)', xyz: [26.4, 28.5, 6.8], interior: false },
+      { key: 'chillers_air', text: 'Chillers Ar (4x)', xyz: [25.5, 21.5, 4.4], interior: false },
+      { key: 'dry_coolers_16fan', text: 'Dry Coolers 16-Fan (2x)', xyz: [25.1, 14.5, 4.2], interior: false },
+      { key: 'cold_tanks', text: 'Tanques Agua Fria (2x)', xyz: [28.0, 4.5, 8.8], interior: false },
+      { key: 'pump_house', text: 'Casa de Bombas', xyz: [28.6, -12.0, 5.2], interior: false },
+      { key: 'pipes_supply', text: 'Tubulacao CHWS/CHWR', xyz: [14.5, -1.7, 5.6], interior: false },
+      { key: 'walls', text: 'Doca Carga', xyz: [-36.0, -11.5, 2.4], interior: false },
+      { key: 'interior_racks', text: '3x Pods TI (66 Racks)', xyz: [-18.5, -6.5, 4.0], interior: true },
+      { key: 'interior_cdu', text: 'CDUs Direct-to-Chip (12x)', xyz: [-27.5, 2.6, 3.6], interior: true },
+      { key: 'interior_crah', text: 'CRAHs / Fan Walls (8x)', xyz: [-11.5, 4.1, 3.8], interior: true },
+      { key: 'interior_pdu_busway', text: 'PDUs + Barramento 2500A', xyz: [-9.5, -14.1, 3.8], interior: true },
+      { key: 'interior_gas', text: 'Sala Cilindros Gas', xyz: [-21.7, -22.0, 3.0], interior: true },
+      { key: 'walls', text: 'Escritorios / NOC', xyz: [2.8, -11.5, 3.6], interior: true },
+    ];
+
+    for (const c of siteData.components) {
+      const grpKey = c.layer || c.kind;
+      layerVisible.set(grpKey, true);
+      const md = c.metadata || {};
+      const cx = c.centroid_xy[0], cy = c.centroid_xy[1];
+
+      const isMacro = (
+        c.kind === 'data_hall' ||
+        c.kind === 'substation' ||
+        c.kind === 'solar_block' ||
+        Boolean(MACRO_TEXT_OVERRIDES[c.id])
+      );
+      if (isMacro) {
+        let mText = MACRO_TEXT_OVERRIDES[c.id];
+        if (!mText) {
+          if (c.kind === 'data_hall') mText = c.id.toUpperCase().replace('DC_', 'DC ');
+          else if (c.kind === 'solar_block') mText = c.id.replace('solar_new_', 'Solar ') + (md.capacity_mwp ? ` (${md.capacity_mwp} MWp)` : '');
+          else mText = c.name;
+        }
+        const zPin = c.kind === 'no_build_strip' || c.kind === 'parcel' ? 2.5 : Math.max(4.0, (c.height_m || 4.0) + 1.5);
+        registerPin(macroLabels, c, new THREE.Vector3(cx, zPin, -cy), mText, 'macro', c.color_hex || '#38bdf8');
+      }
+
+      if (c.kind === 'data_hall' && md.architecture === 'ref_lc50_3mod_dwg') {
+        detailedCompIds.push({ id: c.id, cx, cy });
+        for (const a of DC_SUBSYSTEM_ANCHORS) {
+          const cat = SUBSYSTEM_CATALOG[a.key] || {};
+          const pos = localToWorldThree(cx, cy, c.rotation_deg, a.xyz[0], a.xyz[1], a.xyz[2]);
+          registerPin(subLabels, c, pos, a.text, 'sub', cat.color || '#38bdf8', a.key, a.interior);
+        }
+      } else if (c.kind === 'substation') {
+        detailedCompIds.push({ id: c.id, cx, cy });
+        const poly = c.polygon_xy || [];
+        let sx = 1.0, sy = 1.0;
+        if (poly.length >= 3) {
+          sx = Math.max(0.6, Math.hypot(poly[1][0] - poly[0][0], poly[1][1] - poly[0][1]) / 75.0);
+          sy = Math.max(0.6, Math.hypot(poly[2][0] - poly[1][0], poly[2][1] - poly[1][1]) / 55.0);
+        }
+        const subAnchors = [
+          { key: 'gantries', text: 'Porticos 138 kV', xyz: [-24.0 * sx, 0.0, 12.2] },
+          { key: 'transformers', text: '3x Trafos 138/13,8 kV', xyz: [-10.0 * sx, 0.0, 7.4] },
+          { key: 'breakers', text: 'Disjuntores 138 kV', xyz: [-2.0 * sx, 12.0 * sy, 4.6] },
+          { key: 'control_house', text: 'Casa Comando / Rele', xyz: [21.0 * sx, -14.0 * sy, 5.4] },
+        ];
+        for (const a of subAnchors) {
+          const cat = SUBSYSTEM_CATALOG[a.key] || {};
+          const pos = localToWorldThree(cx, cy, c.rotation_deg, a.xyz[0], a.xyz[1], a.xyz[2]);
+          registerPin(subLabels, c, pos, a.text, 'sub', cat.color || '#facc15', a.key, false);
+        }
+      }
+    }
+
+    function updateLabels() {
+      const vw = viewW();
+      const vh = viewH();
+      for (const l of subLabels) l.el.style.display = 'none';
+      for (const l of macroLabels) l.el.style.display = 'none';
+      if (!showMacroLabels && !showSubLabels) return;
+
+      const camDist = camera.position.distanceTo(controls.target);
+      const focusedDetailed = new Set();
+      if (showSubLabels && camDist <= 380 && detailedCompIds.length > 0) {
+        const tx = controls.target.x;
+        const ty = -controls.target.z;
+        let bestId = null;
+        let bestDist = Infinity;
+        for (const d of detailedCompIds) {
+          const dist2d = Math.hypot(d.cx - tx, d.cy - ty);
+          if (dist2d < bestDist) {
+            bestDist = dist2d;
+            bestId = d.id;
+          }
+          if (d.id.startsWith('substation_') && dist2d < 260) {
+            focusedDetailed.add(d.id);
+          }
+        }
+        if (bestId && bestDist < 280) focusedDetailed.add(bestId);
+      }
+
+      const placedBoxes = [];
+      const tryPlace = (lbl) => {
+        const grpKey = lbl.meta.layer || lbl.meta.kind;
+        if (layerVisible.get(grpKey) === false) return;
+        const p = lbl.pos.clone().project(camera);
+        if (p.z < -1 || p.z > 1) return;
+        const sx = (p.x * 0.5 + 0.5) * vw;
+        const sy = (-p.y * 0.5 + 0.5) * vh;
+        if (sx < 30 || sx > vw - 30 || sy < 24 || sy > vh - 36) return;
+        const x1 = sx - lbl.approxW * 0.5;
+        const y1 = sy - lbl.approxH;
+        const x2 = x1 + lbl.approxW;
+        const y2 = y1 + lbl.approxH;
+        for (const b of placedBoxes) {
+          if (x1 < b[2] + 4 && x2 + 4 > b[0] && y1 < b[3] + 4 && y2 + 4 > b[1]) return;
+        }
+        placedBoxes.push([x1, y1, x2, y2]);
+        lbl.el.style.left = `${sx.toFixed(1)}px`;
+        lbl.el.style.top = `${sy.toFixed(1)}px`;
+        lbl.el.style.display = 'block';
+      };
+
+      if (showSubLabels && focusedDetailed.size > 0) {
+        for (const lbl of subLabels) {
+          if (!focusedDetailed.has(lbl.meta.id)) continue;
+          if (lbl.interior && currentCutMode === 'closed') continue;
+          tryPlace(lbl);
+        }
+      }
+      if (showMacroLabels) {
+        for (const lbl of macroLabels) {
+          if (focusedDetailed.has(lbl.meta.id)) continue;
+          tryPlace(lbl);
+        }
+      }
+    }
+
+    function onGltfLoaded(gltf) {
+      gltf.scene.traverse((obj) => {
+        if (obj.isMesh) {
+          if (obj.name === 'terrain_ground') {
+            terrainGroundObj = obj;
+            obj.visible = !orthoMesh;
+            obj.receiveShadow = true;
+            obj.castShadow = false;
+            return;
+          }
+          const isParcel = obj.name.endsWith('__parcel');
+          const isOverlay = obj.name.endsWith('__overlay');
+          const isDrainUnder = obj.name.endsWith('__underground');
+          if (isParcel || isOverlay || isDrainUnder) {
+            obj.castShadow = false;
+            obj.receiveShadow = false;
+            if (obj.material) {
+              obj.material = obj.material.clone();
+              obj.material.transparent = true;
+              obj.material.opacity = isDrainUnder ? 0.28 : (isOverlay ? 0.22 : 0.16);
+              obj.material.depthWrite = false;
+            }
+          } else {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+          if (obj.name.endsWith('__open_channel') || obj.name.endsWith('__channel_banks')) {
+            drainOpenMeshes.push(obj);
+          } else if (isDrainUnder) {
+            drainUnderMeshes.push(obj);
+          }
+          if (obj.name.endsWith('__roof')) {
+            obj.userData.baseY = obj.position.y;
+            roofMeshes.push(obj);
+          }
+          const baseId = obj.name.split('__')[0];
+          const meta = compByPrefix.get(baseId);
+          if (meta) {
+            obj.userData.meta = meta;
+            const grpKey = meta.layer || meta.kind;
+            if (!layerGroups.has(grpKey)) layerGroups.set(grpKey, []);
+            layerGroups.get(grpKey).push(obj);
+            if (!isParcel && !isOverlay) pickables.push(obj);
+          }
+        }
+      });
+      scene.add(gltf.scene);
+
+      // Crisp boundary outlines for parcels and no-build strips
+      for (const c of siteData.components) {
+        if ((c.kind === 'parcel' || c.kind === 'no_build_strip') && c.polygon_xy?.length >= 3) {
+          const pts = c.polygon_xy.map(([x, y]) => new THREE.Vector3(x, 0.14, -y));
+          const geo = new THREE.BufferGeometry().setFromPoints(pts);
+          const col = new THREE.Color(c.color_hex || '#38bdf8');
+          const line = new THREE.LineLoop(geo, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.9 }));
+          scene.add(line);
+          const grpKey = c.layer || c.kind;
+          if (!layerGroups.has(grpKey)) layerGroups.set(grpKey, []);
+          layerGroups.get(grpKey).push(line);
+        }
+      }
+
+      const togWrap = document.getElementById('layer-toggles');
+      if (orthoMesh) {
+        const lbl = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = true;
+        cb.onchange = () => {
+          orthoMesh.visible = cb.checked;
+          if (terrainGroundObj) terrainGroundObj.visible = !cb.checked;
+        };
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode('SATELITE CBERS-4A 2026'));
+        togWrap.appendChild(lbl);
+      }
+      for (const [grpName, objs] of layerGroups.entries()) {
+        layerVisible.set(grpName, true);
+        const lbl = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = true;
+        cb.onchange = () => {
+          layerVisible.set(grpName, cb.checked);
+          if (grpName === 'DRAINAGE_CHANNEL') {
+            objs.forEach(o => { o.visible = cb.checked; });
+            if (cb.checked) setDrainageMode(currentDrainMode);
+            return;
+          }
+          objs.forEach(o => {
+            if (o.name?.endsWith('__roof') && currentCutMode === 'roof_off') {
+              o.visible = false;
+            } else {
+              o.visible = cb.checked;
+            }
+          });
+        };
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(`${grpName} (${objs.length})`));
+        togWrap.appendChild(lbl);
+      }
+
+      if (siteData.cameras.length > 0) {
+        const firstBtn = camWrap.querySelector('button');
+        applyCameraPreset(siteData.cameras[0], firstBtn, false);
+      }
+      setDrainageMode(currentDrainMode);
+      if (initBannerEl) initBannerEl.style.display = 'none';
+    }
+
+    const loader = new GLTFLoader();
+    if (inlineBundle && inlineBundle.glbBase64) {
+      const binStr = atob(inlineBundle.glbBase64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      loader.parse(bytes.buffer, '', onGltfLoaded, (err) => {
+        console.error('GLB parse error', err);
+        if (initBannerEl) initBannerEl.textContent = 'Erro ao decodificar modelo 3D.';
+      });
+    } else {
+      loader.load('./scene.glb', onGltfLoaded, undefined, (err) => {
+        console.error('GLB load error', err);
+        if (initBannerEl) initBannerEl.textContent = 'Erro ao carregar scene.glb.';
+      });
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    function ndcFromClient(clientX, clientY) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+    }
+
+    const activePointers = new Set();
+    let multiTouchLock = false;
+    let downX = 0, downY = 0, downT = 0;
+    let lastTapT = 0, lastTapX = 0, lastTapY = 0;
+
+    renderer.domElement.addEventListener('pointerdown', (ev) => {
+      activePointers.add(ev.pointerId);
+      if (activePointers.size > 1) {
+        multiTouchLock = true;
+        return;
+      }
+      multiTouchLock = false;
+      downX = ev.clientX;
+      downY = ev.clientY;
+      downT = performance.now();
+    });
+
+    renderer.domElement.addEventListener('pointercancel', (ev) => {
+      activePointers.delete(ev.pointerId);
+      if (activePointers.size === 0) multiTouchLock = false;
+    });
+
+    renderer.domElement.addEventListener('pointerup', (ev) => {
+      const hadMulti = multiTouchLock || activePointers.size > 1;
+      activePointers.delete(ev.pointerId);
+      if (activePointers.size === 0) multiTouchLock = false;
+      if (hadMulti) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+
+      const now = performance.now();
+      const movePx = Math.hypot(ev.clientX - downX, ev.clientY - downY);
+      if (movePx > 10 || now - downT > 350) return;
+
+      const isDoubleTap = (now - lastTapT < 340) && (Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY) < 32);
+      ndcFromClient(ev.clientX, ev.clientY);
+
+      if (isDoubleTap) {
+        lastTapT = 0;
+        const targets = orthoMesh ? [...pickables, orthoMesh] : pickables;
+        const hits = raycaster.intersectObjects(targets, false);
+        if (hits.length > 0) {
+          const hit = hits[0];
+          if (hit.object.userData?.meta) showInspector(hit.object.userData.meta, hit.object.name, true);
+          const pt = hit.point.clone();
+          const curDist = camera.position.distanceTo(controls.target);
+          const nextDist = Math.max(40, Math.min(450, curDist * 0.45));
+          const dir = camera.position.clone().sub(controls.target).normalize();
+          flyTo(pt, pt.clone().add(dir.multiplyScalar(nextDist)), 550);
+        }
+      } else {
+        lastTapT = now;
+        lastTapX = ev.clientX;
+        lastTapY = ev.clientY;
+        const hits = raycaster.intersectObjects(pickables, false);
+        if (hits.length > 0 && hits[0].object.userData.meta) {
+          showInspector(hits[0].object.userData.meta, hits[0].object.name, true);
+        }
+      }
+    });
+
+    const keysDown = new Set();
+    window.addEventListener('keydown', (ev) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      const k = ev.key.toLowerCase();
+      if (k === 'r') {
+        document.getElementById('btn-reset-view').click();
+        return;
+      }
+      if (k === 't') {
+        const order = ['closed', 'roof_off', 'exploded'];
+        const next = order[(order.indexOf(currentCutMode) + 1) % order.length];
+        setCutawayMode(next, currentExplodeM);
+        return;
+      }
+      if (k === 'l') {
+        showSubLabels = !showSubLabels;
+        syncLabelsUi();
+        return;
+      }
+      keysDown.add(k);
+    });
+    window.addEventListener('keyup', (ev) => keysDown.delete(ev.key.toLowerCase()));
+
+    window.addEventListener('resize', () => {
+      camera.aspect = viewW() / viewH();
+      camera.updateProjectionMatrix();
+      renderer.setSize(viewW(), viewH());
+    });
+
+    let lastT = performance.now();
+    function animate(now = performance.now()) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+
+      if (flyAnim) {
+        const u = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
+        const ease = 1 - Math.pow(1 - u, 3);
+        controls.target.lerpVectors(flyAnim.sTarget, flyAnim.eTarget, ease);
+        camera.position.lerpVectors(flyAnim.sPos, flyAnim.ePos, ease);
+        if (u >= 1) flyAnim = null;
+      }
+
+      if (keysDown.size > 0) {
+        const dist = camera.position.distanceTo(controls.target);
+        const speed = Math.max(35, dist * 0.65) * (keysDown.has('shift') ? 2.8 : 1.0) * dt;
+        const fwd = new THREE.Vector3();
+        camera.getWorldDirection(fwd);
+        fwd.y = 0;
+        if (fwd.lengthSq() > 1e-6) fwd.normalize();
+        const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+        const delta = new THREE.Vector3();
+        if (keysDown.has('w') || keysDown.has('arrowup')) delta.addScaledVector(fwd, speed);
+        if (keysDown.has('s') || keysDown.has('arrowdown')) delta.addScaledVector(fwd, -speed);
+        if (keysDown.has('d') || keysDown.has('arrowright')) delta.addScaledVector(right, speed);
+        if (keysDown.has('a') || keysDown.has('arrowleft')) delta.addScaledVector(right, -speed);
+        if (keysDown.has('e')) delta.y += speed * 0.7;
+        if (keysDown.has('q')) delta.y -= speed * 0.7;
+        if (delta.lengthSq() > 0) {
+          flyAnim = null;
+          camera.position.add(delta);
+          controls.target.add(delta);
+          camera.position.y = Math.max(4, camera.position.y);
+          controls.target.y = Math.max(0, controls.target.y);
+        }
+      }
+
+      controls.update();
+      updateLabels();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
