@@ -290,34 +290,47 @@
     };
 
     const SUBSYSTEM_CATALOG = {
-      powerpods_ups: { label: 'PowerPODs / UPS (4x)', spec: '4x PowerPODs: Trafo D,yn11 + UPS TI/Mecanica + bancos de baterias (patio norte)', color: '#93c5fd' },
-      gensets_dcc2200: { label: 'Gensets DCC2200 (4x)', spec: '4x Geradores diesel DCC2200 de 2.200 kW com chamines de exaustao (backup N+1)', color: '#f59e0b' },
-      cooling_towers: { label: 'Torres Liquidas (2x)', spec: '2x Torres de resfriamento liquido circuito fechado (rejeicao de calor liquid cooling)', color: '#38bdf8' },
-      chillers_air: { label: 'Chillers a Ar (4x)', spec: '4x Chillers condensacao a ar para carga termica residual de salas', color: '#67e8f9' },
-      dry_coolers_16fan: { label: 'Dry Coolers 16-Fan (2x)', spec: '2x Dry Coolers de 16 ventiladores para rejeicao seca eficiente', color: '#22d3ee' },
-      cold_tanks: { label: 'Tanques Agua Fria (2x)', spec: '2x Tanques verticais de acumulacao termica (cold storage / ride-through)', color: '#e2e8f0' },
-      pump_house: { label: 'Casa de Bombas / ETA', spec: 'Bombas primarias/secundarias de agua gelada e tratamento de agua', color: '#cbd5e1' },
-      pipes_supply: { label: 'Tubulacao Supply (CHWS)', spec: 'Headers e ponte aerea de suprimento agua fria (CHWS/CWS)', color: '#3b82f6' },
-      pipes_return: { label: 'Tubulacao Return (CHWR)', spec: 'Headers e ponte aerea de retorno agua quente (CHWR/CWR)', color: '#ef4444' },
+      powerpods_ups: { label: 'PowerPODs / UPS (4x)', spec: '4x PowerPODs: Trafo D,yn11 + UPS TI/Mecanica + baterias Li-ion (patio norte)', color: '#93c5fd' },
+      busduct_bridges: { label: 'Pontes de Barramento MV/LV', spec: 'Ponte de busduct blindado entre PowerPODs e salas PDUs do hall TI', color: '#f59e0b' },
+      gensets_dcc2200: { label: 'Gensets DCC2200 (4x)', spec: '4x Geradores diesel DCC2200 de 2.200 kW N+1 com atenuadores acusticos', color: '#f59e0b' },
+      fuel_system: { label: 'Sistema Diesel (Tanques + Linhas)', spec: 'Bacia de contencao, tanques de oleo diesel, tubulacao e bomba de transferencia', color: '#fb923c' },
+      cooling_towers: { label: 'Torres Liquidas (2x)', spec: '2x Torres de resfriamento circuito fechado + plataformas e bacias de succao', color: '#38bdf8' },
+      chillers_air: { label: 'Chillers a Ar (4x)', spec: '4x Chillers condensacao a ar para rejeicao termica e circuito secundario', color: '#67e8f9' },
+      dry_coolers_16fan: { label: 'Dry Coolers 16-Fan (2x)', spec: '2x Dry Coolers de 16 ventiladores para rejeicao seca de alta eficiencia', color: '#22d3ee' },
+      cold_tanks: { label: 'Tanques Agua Fria (2x)', spec: '2x Tanques verticais de acumulacao termica (CHWS/CHWR thermal storage)', color: '#e2e8f0' },
+      pump_house: { label: 'Casa de Bombas / ETA', spec: 'Casa de bombas, tratamento de agua e controle hidraulico', color: '#cbd5e1' },
+      pump_skids: { label: 'Skids de Bombas Primario/Secundario', spec: 'Conjuntos motor-bomba, coletores de succao/recalque e valvulas', color: '#38bdf8' },
+      pipes_supply: { label: 'Tubulacao CWS (Liquid Supply)', spec: 'Loop CWS torres liquidas -> ponte aerea -> galerias CDUs', color: '#3b82f6' },
+      pipes_return: { label: 'Tubulacao CWR (Liquid Return)', spec: 'Loop CWR galerias CDUs -> ponte aerea -> torres liquidas', color: '#ef4444' },
+      pipes_chw_supply: { label: 'Tubulacao CHWS (Agua Gelada)', spec: 'Loop CHWS chillers / tanques / bombas -> galerias CRAHs', color: '#06b6d4' },
+      pipes_chw_return: { label: 'Tubulacao CHWR (Retorno Gelada)', spec: 'Loop CHWR galerias CRAHs -> bombas -> chillers', color: '#f97316' },
       pipe_supports: { label: 'Suportes Tubulacao (Pipe Rack)', spec: 'Porticos metalicos da ponte aerea e espinha de resfriamento', color: '#94a3b8' },
       interior_racks: { label: '3x Pods TI (66 Racks)', spec: '3 Pods x 872 kW: 48 racks liquidos (50 kW) + 18 racks rede (12 kW) = 2,616 MW IT', color: '#a855f7' },
-      interior_containment: { label: 'Contencao de Corredor', spec: 'Isolamento termico corredor quente/frio nos 3 pods de TI', color: '#93c5fd' },
-      interior_cdu: { label: 'CDUs Direct-to-Chip (12x)', spec: '6 pares de Coolant Distribution Units nas galerias norte e sul', color: '#0ea5e9' },
+      interior_containment: { label: 'Contencao de Corredor + Portas', spec: 'Isolamento corredor quente/frio com portas de fechamento nas pontas', color: '#93c5fd' },
+      interior_cdu: { label: 'CDUs Direct-to-Chip (12x)', spec: '6 pares de Coolant Distribution Units com manifolds nas galerias N/S', color: '#0ea5e9' },
       interior_crah: { label: 'CRAHs / Fan Walls (8x)', spec: '8 unidades CRAH / fan walls nas galerias tecnicas norte e sul', color: '#67e8f9' },
-      interior_pdu_busway: { label: 'PDUs + Barramento 2500A', spec: '12 PDUs/switches de ponta de fila + barramentos aereos A/B 2.500 A', color: '#f59e0b' },
-      interior_gas: { label: 'Cilindros de Gas (Incendio)', spec: 'Sala de supressao de incendio por agente limpo (ala sul)', color: '#ef4444' },
+      interior_pdu_busway: { label: 'PDUs + Barramento 2500A', spec: '12 PDUs/switches + barramentos aereos A/B 2.500 A sobre cada fila', color: '#f59e0b' },
+      interior_cable_trays: { label: 'Eletrocalhas 4 Niveis (Fibra/MV)', spec: 'Leitos de fibra optica e media tensao em 4 niveis ao longo do corredor', color: '#eab308' },
+      hvac_ducts_louvers: { label: 'Dutos Insuflamento + Venezianas', spec: 'Plenum de ar frio, dutos derivados e venezianas de admissao/exaustao', color: '#67e8f9' },
+      interior_rooms_furniture: { label: '11 Salas Internas DWG + Mobiliario', spec: 'Hall, NOC, escritorio, staging, bateria, ECC, almoxarifado e sanitarios com consoles/mesas', color: '#d6d3d1' },
+      interior_gas: { label: 'Cilindros + Rede Gas Limpo', spec: 'Banco de cilindros Novec/FM-200 e tubulacao aerea de supressao', color: '#ef4444' },
+      doors_stairs_sidewalks: { label: 'Calcadas, Escadas e Acessos', spec: 'Passeio perimetral, doca nivelada, escadas metalicas e guarda-corpos', color: '#cbd5e1' },
       roof: { label: 'Cobertura / Platibanda', spec: 'Telhado tecnico removivel/explodivel (atalho T)', color: '#cbd5e1' },
-      walls: { label: 'Predio / Escritorios / Doca', spec: 'Envoltorio principal, piso elevado, ala escritorios leste, doca oeste e guarita', color: '#d6d3d1' },
-      road: { label: 'Anel Viario 7 m / Estacionamento', spec: 'Via perimetral 7 m, portaria e 14 vagas', color: '#94a3b8' },
-      gantries: { label: 'Porticos / Barramentos 138kV', spec: 'Estruturas metalicas H-frame e barramentos rigidos 138 kV', color: '#facc15' },
-      transformers: { label: 'Trafos 138/13,8 kV (3x)', spec: '3 transformadores de forca com radiadores e tanque conservador', color: '#fb923c' },
-      breakers: { label: 'Disjuntores / Seccionadoras', spec: 'Conjunto de disjuntores e seccionadoras de manobra 138 kV', color: '#fde047' },
+      walls: { label: 'Predio / Escritorios / Doca', spec: 'Envoltorio principal, piso elevado, ala leste 11 salas, doca oeste e guarita', color: '#d6d3d1' },
+      road: { label: 'Anel Viario 7 m / Estacionamento', spec: 'Via perimetral 7 m, guarita, calcadas e vagas operacionais', color: '#94a3b8' },
+      gantries: { label: 'Porticos / Barramento Duplo 138kV', spec: 'Estruturas H-frame, barramento rigido duplo 138 kV e para-raios', color: '#facc15' },
+      disconnectors: { label: 'Chaves Seccionadoras 138 kV', spec: 'Seccionadoras tripolares abertura vertical com pedestais', color: '#eab308' },
+      breakers: { label: 'Disjuntores + TCs/TPs 138 kV', spec: 'Disjuntores SF6 138 kV, TCs, TPs e postes de medicao', color: '#fde047' },
+      transformers: { label: 'Trafos 138/13,8 kV + RNT/TSA', spec: 'Transformadores de forca (2 ou 3 baias), tanque conservador, RNT e TSA', color: '#fb923c' },
+      firewalls: { label: 'Paredes Corta-Fogo + Bacia CSAO', spec: 'Paredes corta-fogo em concreto armado entre trafos + bacia coletora de oleo', color: '#cbd5e1' },
       bushings: { label: 'Buchas de Porcelana HV', spec: 'Isoladores e buchas de alta tensao 138 kV', color: '#f97316' },
-      control_house: { label: 'Casa de Comando / Rele', spec: 'Sala de protecao, controle, medicao e paineis de media tensao', color: '#e2e8f0' },
+      control_house: { label: 'E-House / Casa de Comando', spec: 'Sala de protecao, controle, medicao, cubiculos 13,8 kV e busduct blindado', color: '#e2e8f0' },
+      fence_roads: { label: 'Gradil / Portao 6 m / Iluminacao', spec: 'Cerca perimetral da SE, brita, via interna, portao 6 m e postes refletores', color: '#94a3b8' },
       panels: { label: 'Arranjos Fotovoltaicos', spec: 'Mesas solares inclinadas a 10 deg', color: '#60a5fa' },
       mounts: { label: 'Estruturas / Estacas FV', spec: 'Pilares metalicos galvanizados de sustentacao das mesas solares', color: '#94a3b8' },
       equip: { label: 'Equipamentos SE Existente', spec: 'Transformadores e cubiculos da subestacao atual do aeroporto', color: '#fbbf24' },
       tower: { label: 'Torre de Controle', spec: 'Torre de controle existente do Aeroporto de Parnaiba', color: '#cbd5e1' },
+      vehicles: { label: 'Frota e Veiculos Operacionais', spec: 'Caminhoes de carga, SUVs O&M, van de servico e frota de apoio no sitio', color: '#e2e8f0' },
       open_channel: { label: 'Canal Escavado (Ceu Aberto -1,5 m)', spec: 'Vala de drenagem pluvial escavada com taludes e lamina dagua (menor CAPEX civil)', color: '#0ea5e9' },
       channel_banks: { label: 'Taludes do Canal de Drenagem', spec: 'Bordas inclinadas com contencao natural/rip-rap (faixa 28 x 210 m)', color: '#84cc16' },
       underground: { label: 'Galeria Subterranea (Bueiro Celular)', spec: 'Faixa de servidao da macrodrenagem enterrada sob terreno nivelado', color: '#38bdf8' },
@@ -329,6 +342,8 @@
     const roofMeshes = [];
     const drainOpenMeshes = [];
     const drainUnderMeshes = [];
+    let city3dGroup = new THREE.Group();
+    scene.add(city3dGroup);
     let currentDrainMode = 'open';
     let explodeGuides = null;
     let currentCutMode = 'closed';
@@ -678,11 +693,18 @@
 
     const MACRO_TEXT_OVERRIDES = {
       substation_existing_west: 'SE Existente (Aeroporto)',
-      substation_site1_west: 'SE Site 1 (138 kV)',
-      substation_site2_east: 'SE Site 2 (138 kV)',
+      substation_site1_west: 'SE Fase 1 (138 kV)',
+      substation_site2_east: 'SE Fase 2 (138 kV)',
       hangars_no_use_zone: 'Hangares (Area Restrita)',
-      logistics_reserve_parcel: 'Reserva Logistica',
+      pdir_2045_future_apron: 'Patio Futuro PDIR 2045',
+      logistics_reserve_parcel: 'Anexo Logistico Sul SBPB',
       drainage_channel_site2: 'Canal de Drenagem',
+      campus_gatehouse_main: 'Portaria / Guarita Campus',
+      campus_admin_noc: 'Predio Admin / NOC',
+      campus_storm_fire_basin: 'Bacia Retencao + Incendio',
+      campus_avenue_west: 'Eixo Viario Oeste',
+      campus_bridge_drainage: 'Ponte sobre Canal',
+      campus_avenue_east: 'Eixo Viario Leste',
       airport_terminal_existing: 'Terminal / Torre',
       solar_existing_west: 'Solar Exist. Oeste',
       solar_existing_east: 'Solar Exist. Leste',
@@ -690,20 +712,26 @@
 
     const DC_SUBSYSTEM_ANCHORS = [
       { key: 'powerpods_ups', text: 'PowerPODs / UPS (4x)', xyz: [-21.0, 22.5, 4.8], interior: false },
+      { key: 'busduct_bridges', text: 'Ponte Busduct MV/LV', xyz: [-16.0, 12.5, 4.4], interior: false },
       { key: 'gensets_dcc2200', text: 'Gensets DCC2200 (4x)', xyz: [-1.5, 25.5, 5.8], interior: false },
+      { key: 'fuel_system', text: 'Sistema Diesel / Bacia', xyz: [8.5, 25.0, 3.0], interior: false },
       { key: 'cooling_towers', text: 'Torres Liquidas (2x)', xyz: [26.4, 28.5, 6.8], interior: false },
       { key: 'chillers_air', text: 'Chillers Ar (4x)', xyz: [25.5, 21.5, 4.4], interior: false },
       { key: 'dry_coolers_16fan', text: 'Dry Coolers 16-Fan (2x)', xyz: [25.1, 14.5, 4.2], interior: false },
       { key: 'cold_tanks', text: 'Tanques Agua Fria (2x)', xyz: [28.0, 4.5, 8.8], interior: false },
-      { key: 'pump_house', text: 'Casa de Bombas', xyz: [28.6, -12.0, 5.2], interior: false },
-      { key: 'pipes_supply', text: 'Tubulacao CHWS/CHWR', xyz: [14.5, -1.7, 5.6], interior: false },
-      { key: 'walls', text: 'Doca Carga', xyz: [-36.0, -11.5, 2.4], interior: false },
+      { key: 'pump_house', text: 'Casa de Bombas / Skids', xyz: [28.6, -12.0, 5.2], interior: false },
+      { key: 'pipes_supply', text: 'Loop CWS / CWR Liquid', xyz: [14.5, -1.7, 5.6], interior: false },
+      { key: 'pipes_chw_supply', text: 'Loop CHWS / CHWR Chilled', xyz: [18.0, 2.5, 4.8], interior: false },
+      { key: 'walls', text: 'Doca Carga / Calcada', xyz: [-36.0, -11.5, 2.4], interior: false },
       { key: 'interior_racks', text: '3x Pods TI (66 Racks)', xyz: [-18.5, -6.5, 4.0], interior: true },
       { key: 'interior_cdu', text: 'CDUs Direct-to-Chip (12x)', xyz: [-27.5, 2.6, 3.6], interior: true },
       { key: 'interior_crah', text: 'CRAHs / Fan Walls (8x)', xyz: [-11.5, 4.1, 3.8], interior: true },
+      { key: 'hvac_ducts_louvers', text: 'Dutos / Venezianas', xyz: [-11.5, 7.5, 4.4], interior: true },
       { key: 'interior_pdu_busway', text: 'PDUs + Barramento 2500A', xyz: [-9.5, -14.1, 3.8], interior: true },
+      { key: 'interior_cable_trays', text: 'Eletrocalhas 4 Niveis', xyz: [-18.5, -2.5, 4.5], interior: true },
       { key: 'interior_gas', text: 'Sala Cilindros Gas', xyz: [-21.7, -22.0, 3.0], interior: true },
-      { key: 'walls', text: 'Escritorios / NOC', xyz: [2.8, -11.5, 3.6], interior: true },
+      { key: 'interior_rooms_furniture', text: '11 Salas Internas / NOC', xyz: [2.8, -11.5, 3.6], interior: true },
+      { key: 'doors_stairs_sidewalks', text: 'Escadas / Calcadas', xyz: [3.0, -19.5, 1.8], interior: false },
     ];
 
     for (const c of siteData.components) {
@@ -741,14 +769,16 @@
         const poly = c.polygon_xy || [];
         let sx = 1.0, sy = 1.0;
         if (poly.length >= 3) {
-          sx = Math.max(0.6, Math.hypot(poly[1][0] - poly[0][0], poly[1][1] - poly[0][1]) / 75.0);
+          sx = Math.max(0.6, Math.hypot(poly[1][0] - poly[0][0], poly[1][1] - poly[0][1]) / 84.0);
           sy = Math.max(0.6, Math.hypot(poly[2][0] - poly[1][0], poly[2][1] - poly[1][1]) / 55.0);
         }
         const subAnchors = [
-          { key: 'gantries', text: 'Porticos 138 kV', xyz: [-24.0 * sx, 0.0, 12.2] },
-          { key: 'transformers', text: '3x Trafos 138/13,8 kV', xyz: [-10.0 * sx, 0.0, 7.4] },
-          { key: 'breakers', text: 'Disjuntores 138 kV', xyz: [-2.0 * sx, 12.0 * sy, 4.6] },
-          { key: 'control_house', text: 'Casa Comando / Rele', xyz: [21.0 * sx, -14.0 * sy, 5.4] },
+          { key: 'gantries', text: 'Porticos + Barramento 138 kV', xyz: [-33.0 * sx, 0.0, 12.2] },
+          { key: 'disconnectors', text: 'Seccionadoras 138 kV', xyz: [-29.5 * sx, 6.0 * sy, 5.2] },
+          { key: 'breakers', text: 'Disjuntores + TCs/TPs 138 kV', xyz: [-26.5 * sx, -6.0 * sy, 4.8] },
+          { key: 'transformers', text: 'Trafos 138/13,8 kV + RNT/TSA', xyz: [-2.0 * sx, 0.0, 7.6] },
+          { key: 'firewalls', text: 'Paredes Corta-Fogo + CSAO', xyz: [-1.0 * sx, 8.0 * sy, 6.8] },
+          { key: 'control_house', text: 'E-House / Casa Comando', xyz: [23.5 * sx, -12.0 * sy, 5.4] },
         ];
         for (const a of subAnchors) {
           const cat = SUBSYSTEM_CATALOG[a.key] || {};
@@ -861,7 +891,8 @@
           const meta = compByPrefix.get(baseId);
           if (meta) {
             obj.userData.meta = meta;
-            const grpKey = meta.layer || meta.kind;
+            const isVehicle = obj.name.endsWith('__vehicles');
+            const grpKey = isVehicle ? 'VEHICLES' : (meta.layer || meta.kind);
             if (!layerGroups.has(grpKey)) layerGroups.set(grpKey, []);
             layerGroups.get(grpKey).push(obj);
             if (!isParcel && !isOverlay) pickables.push(obj);
@@ -885,6 +916,16 @@
       }
 
       const togWrap = document.getElementById('layer-toggles');
+      if (siteData.city_3d && !inlineBundle) {
+        const lblCity = document.createElement('label');
+        const cbCity = document.createElement('input');
+        cbCity.type = 'checkbox';
+        cbCity.checked = true;
+        cbCity.onchange = () => { city3dGroup.visible = cbCity.checked; };
+        lblCity.appendChild(cbCity);
+        lblCity.appendChild(document.createTextNode(`CIDADE 3D PARNAIBA (${siteData.city_3d.buildings || 0} edif.)`));
+        togWrap.appendChild(lblCity);
+      }
       if (orthoMesh) {
         const lbl = document.createElement('label');
         const cb = document.createElement('input');
@@ -946,6 +987,21 @@
         console.error('GLB load error', err);
         if (initBannerEl) initBannerEl.textContent = 'Erro ao carregar scene.glb.';
       });
+      if (siteData.city_3d && siteData.city_3d.file) {
+        loader.load(`./${siteData.city_3d.file}`, (cityGltf) => {
+          cityGltf.scene.traverse((obj) => {
+            if (obj.isMesh) {
+              const nm = (obj.name || '').toLowerCase();
+              const flat = nm.includes('street') || nm.includes('river');
+              obj.castShadow = !flat;
+              obj.receiveShadow = true;
+            }
+          });
+          city3dGroup.add(cityGltf.scene);
+        }, undefined, (err) => {
+          console.warn('City 3D optional GLB load skipped:', err);
+        });
+      }
     }
 
     const raycaster = new THREE.Raycaster();
