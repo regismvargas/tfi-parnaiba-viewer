@@ -13,10 +13,10 @@
   },
   "city_3d": {
     "file": "parnaiba_city_3d.glb",
-    "buildings": 8913,
+    "buildings": 8912,
     "roads": 471,
-    "trees": 3500,
-    "size_mb": 3.562
+    "trees": 2500,
+    "size_mb": 4.032
   },
   "cameras": [
     {
@@ -550,40 +550,40 @@
       "name": "Canal Natural de Drenagem (Site 2)",
       "kind": "utility",
       "movable": false,
-      "parent_parcel": null,
+      "parent_parcel": "dc_site_2_parcel",
       "layer": "DRAINAGE_CHANNEL",
       "color_hex": "#0EA5E9",
       "height_m": 0.08,
       "elevation_m": 0.0,
       "rotation_deg": 24.0,
-      "area_m2": 5880.0,
-      "area_ha": 0.588,
+      "area_m2": 4844.0,
+      "area_ha": 0.4844,
       "centroid_xy": [
-        989.0,
-        0.06
+        985.14,
+        8.74
       ],
       "bbox_xy": [
-        933.503,
-        -101.557,
-        1044.497,
-        101.677
+        937.168,
+        -75.976,
+        1033.112,
+        93.456
       ],
       "polygon_xy": [
         [
-          1018.918,
-          -101.557
+          1007.533,
+          -75.976
         ],
         [
-          1044.497,
-          -90.168
+          1033.112,
+          -64.587
         ],
         [
-          959.082,
-          101.677
+          962.747,
+          93.456
         ],
         [
-          933.503,
-          90.288
+          937.168,
+          82.067
         ]
       ],
       "metadata": {

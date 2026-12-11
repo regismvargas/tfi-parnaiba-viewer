@@ -265,9 +265,25 @@
     document.getElementById('sun-slider').addEventListener('input', (e) => updateSun(parseFloat(e.target.value)));
 
     const inlineBundle = window.__STANDALONE_BUNDLE__ || null;
-    const siteData = inlineBundle
-      ? inlineBundle.siteData
-      : await fetch('./site_data.json').then(r => r.json());
+    let siteData = inlineBundle ? inlineBundle.siteData : null;
+    if (!siteData) {
+      try {
+        const res = await fetch('./site_data.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        siteData = await res.json();
+      } catch (err) {
+        const isFileProto = window.location.protocol === 'file:';
+        if (initBannerEl) {
+          initBannerEl.style.display = 'block';
+          initBannerEl.innerHTML = isFileProto
+            ? 'Navegador bloqueou carregamento local via <code>file://</code> (CORS).<br><br>' +
+              '<a href="./viewer_standalone.html" style="display:inline-block;padding:8px 14px;background:#0369a1;color:#fff;border-radius:6px;text-decoration:none;font-weight:700">Abrir versao local offline (viewer_standalone.html)</a><br><br>' +
+              '<span style="font-size:11px;color:#94a3b8">Ou execute <code>rcad viewer --project tfi-airport --serve</code> para servir em HTTP local.</span>'
+            : `Erro ao carregar site_data.json: ${err?.message || err}`;
+        }
+        throw err;
+      }
+    }
     document.getElementById('proj-title').textContent = `${siteData.project_name} (${siteData.variant})`;
     const badgeCls = siteData.audit_status === 'PASS' ? 'pass' : 'fail';
     document.getElementById('meta-line').innerHTML =
@@ -331,8 +347,10 @@
       equip: { label: 'Equipamentos SE Existente', spec: 'Transformadores e cubiculos da subestacao atual do aeroporto', color: '#fbbf24' },
       tower: { label: 'Torre de Controle', spec: 'Torre de controle existente do Aeroporto de Parnaiba', color: '#cbd5e1' },
       vehicles: { label: 'Frota e Veiculos Operacionais', spec: 'Caminhoes de carga, SUVs O&M, van de servico e frota de apoio no sitio', color: '#e2e8f0' },
+      street_lights: { label: 'Postes e Luminarias LED', spec: 'Iluminacao viaria e perimetral LED 4500K nos caminhos, ponte e acessos', color: '#fef08a' },
+      glass: { label: 'Fachadas / Esquadrias Vidro', spec: 'Portas envidracadas de entrada, guarita, Admin/NOC e torre ATC', color: '#93c5fd' },
       open_channel: { label: 'Canal Escavado (Ceu Aberto -1,5 m)', spec: 'Vala de drenagem pluvial escavada com taludes e lamina dagua (menor CAPEX civil)', color: '#0ea5e9' },
-      channel_banks: { label: 'Taludes do Canal de Drenagem', spec: 'Bordas inclinadas com contencao natural/rip-rap (faixa 28 x 210 m)', color: '#84cc16' },
+      channel_banks: { label: 'Taludes do Canal de Drenagem', spec: 'Bordas inclinadas com contencao natural/rip-rap (faixa 28 x 173 m)', color: '#84cc16' },
       underground: { label: 'Galeria Subterranea (Bueiro Celular)', spec: 'Faixa de servidao da macrodrenagem enterrada sob terreno nivelado', color: '#38bdf8' },
     };
 
@@ -916,7 +934,7 @@
       }
 
       const togWrap = document.getElementById('layer-toggles');
-      if (siteData.city_3d && !inlineBundle) {
+      if (siteData.city_3d) {
         const lblCity = document.createElement('label');
         const cbCity = document.createElement('input');
         cbCity.type = 'checkbox';
@@ -973,6 +991,18 @@
       if (initBannerEl) initBannerEl.style.display = 'none';
     }
 
+    function onCityGltfLoaded(cityGltf) {
+      cityGltf.scene.traverse((obj) => {
+        if (obj.isMesh) {
+          const nm = (obj.name || '').toLowerCase();
+          const flat = nm.includes('street') || nm.includes('river');
+          obj.castShadow = !flat;
+          obj.receiveShadow = true;
+        }
+      });
+      city3dGroup.add(cityGltf.scene);
+    }
+
     const loader = new GLTFLoader();
     if (inlineBundle && inlineBundle.glbBase64) {
       const binStr = atob(inlineBundle.glbBase64);
@@ -982,23 +1012,21 @@
         console.error('GLB parse error', err);
         if (initBannerEl) initBannerEl.textContent = 'Erro ao decodificar modelo 3D.';
       });
+      if (inlineBundle.cityGlbBase64) {
+        const cStr = atob(inlineBundle.cityGlbBase64);
+        const cBytes = new Uint8Array(cStr.length);
+        for (let i = 0; i < cStr.length; i++) cBytes[i] = cStr.charCodeAt(i);
+        loader.parse(cBytes.buffer, '', onCityGltfLoaded, (err) => {
+          console.warn('Standalone City 3D parse skipped:', err);
+        });
+      }
     } else {
       loader.load('./scene.glb', onGltfLoaded, undefined, (err) => {
         console.error('GLB load error', err);
         if (initBannerEl) initBannerEl.textContent = 'Erro ao carregar scene.glb.';
       });
       if (siteData.city_3d && siteData.city_3d.file) {
-        loader.load(`./${siteData.city_3d.file}`, (cityGltf) => {
-          cityGltf.scene.traverse((obj) => {
-            if (obj.isMesh) {
-              const nm = (obj.name || '').toLowerCase();
-              const flat = nm.includes('street') || nm.includes('river');
-              obj.castShadow = !flat;
-              obj.receiveShadow = true;
-            }
-          });
-          city3dGroup.add(cityGltf.scene);
-        }, undefined, (err) => {
+        loader.load(`./${siteData.city_3d.file}`, onCityGltfLoaded, undefined, (err) => {
           console.warn('City 3D optional GLB load skipped:', err);
         });
       }
