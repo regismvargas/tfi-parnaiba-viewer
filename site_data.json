@@ -23,6 +23,8 @@
       "id": "A-f1-overview-hero",
       "name": "Vista Aerea Geral (Pista, Solar, Reserva Logistica e Sites 1-3)",
       "role": "aerial",
+      "projection": "persp",
+      "ortho_scale_m": null,
       "location_m": [
         180.0,
         -1080.0,
@@ -37,8 +39,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "08:15",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 78.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         3840,
         2160
@@ -52,6 +56,8 @@
       "id": "A-f2-site2-aerial",
       "name": "Vista Aerea DC Site 2 (7 Modulos M3-M9, Subestacao e Canal)",
       "role": "aerial",
+      "projection": "persp",
+      "ortho_scale_m": null,
       "location_m": [
         920.0,
         -560.0,
@@ -66,8 +72,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "08:30",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 80.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         3840,
         2160
@@ -81,6 +89,8 @@
       "id": "A-f3-site1-aerial",
       "name": "Vista Aerea DC Site 1, SE 1, Portaria, Admin/NOC e Lote Anexo",
       "role": "aerial",
+      "projection": "persp",
+      "ortho_scale_m": null,
       "location_m": [
         380.0,
         -520.0,
@@ -95,8 +105,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "08:00",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 75.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         3840,
         2160
@@ -110,6 +122,8 @@
       "id": "A-f4-closeup-detail",
       "name": "Close-Up Aereo de Detalhes (Modulo Flagship M3 e Patios MEP)",
       "role": "hero",
+      "projection": "persp",
+      "ortho_scale_m": null,
       "location_m": [
         707.87,
         -139.15,
@@ -124,8 +138,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "07:40",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 74.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         3840,
         2160
@@ -139,6 +155,8 @@
       "id": "A-f5-cutaway-roof-off",
       "name": "Vista Sem Telhado (Interior Hall M3, 3 Pods e MEP)",
       "role": "hero",
+      "projection": "persp",
+      "ortho_scale_m": null,
       "location_m": [
         664.87,
         -102.15,
@@ -153,8 +171,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "09:15",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 82.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         3840,
         2160
@@ -168,6 +188,8 @@
       "id": "A-f6-exploded-iso",
       "name": "Vista Explodida Isometrica (Telhado +14m sobre M3)",
       "role": "hero",
+      "projection": "persp",
+      "ortho_scale_m": null,
       "location_m": [
         727.87,
         -159.15,
@@ -182,8 +204,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "08:45",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 80.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         3840,
         2160
@@ -197,6 +221,8 @@
       "id": "A-top-engineering",
       "name": "Ortogonal de Engenharia (Concessao Completa)",
       "role": "top_down",
+      "projection": "ortho",
+      "ortho_scale_m": 2600.0,
       "location_m": [
         260.0,
         60.0,
@@ -211,8 +237,10 @@
       "sensor_width_mm": 65.0,
       "sun_date": "2026-10-20",
       "sun_time_local": "09:30",
+      "sun_tz_offset_h": -3.0,
       "sun_elevation_override_deg": null,
-      "sun_azimuth_deg": 85.0,
+      "sun_azimuth_override_deg": null,
+      "sun_azimuth_deg": null,
       "resolution": [
         1920,
         1080
@@ -587,6 +615,8 @@
         ]
       ],
       "metadata": {
+        "default_mode": "underground",
+        "asa_note": "Galeria celular subterranea por padrao (mitigacao risco fauna RBAC 164 / Lei 12.725/2012)",
         "note": "Canal de drenagem natural visivel em satelite que separa o bloco oeste (M3-M6) do bloco leste (M7-M9) no DC Site 2"
       }
     },
@@ -770,7 +800,7 @@
     },
     {
       "id": "solar_existing_west",
-      "name": "Usina Solar Existente (Bloco Oeste, 5 MWp total)",
+      "name": "Usina Solar Existente (Bloco Oeste, 5,16 MWp total)",
       "kind": "solar_block",
       "movable": false,
       "parent_parcel": null,
@@ -866,15 +896,16 @@
         ]
       ],
       "metadata": {
-        "capacity_mwp": 2.5,
+        "capacity_mwp": 2.58,
         "tilt_deg": 10.0,
         "pitch_m": 7.5,
+        "orientation": "north",
         "status": "existente_2026"
       }
     },
     {
       "id": "solar_existing_east",
-      "name": "Usina Solar Existente (Bloco Leste, 5 MWp total)",
+      "name": "Usina Solar Existente (Bloco Leste, 5,16 MWp total)",
       "kind": "solar_block",
       "movable": false,
       "parent_parcel": null,
@@ -986,9 +1017,10 @@
         ]
       ],
       "metadata": {
-        "capacity_mwp": 2.5,
+        "capacity_mwp": 2.58,
         "tilt_deg": 10.0,
         "pitch_m": 7.5,
+        "orientation": "north",
         "status": "existente_2026"
       }
     },
@@ -1035,9 +1067,10 @@
       ],
       "metadata": {
         "capacity_mwp": 5.0,
-        "tables": 144,
+        "tables": 136,
         "tilt_deg": 10.0,
-        "pitch_m": 9.0
+        "pitch_m": 9.0,
+        "orientation": "north"
       }
     },
     {
@@ -1083,9 +1116,10 @@
       ],
       "metadata": {
         "capacity_mwp": 5.0,
-        "tables": 144,
+        "tables": 136,
         "tilt_deg": 10.0,
-        "pitch_m": 9.0
+        "pitch_m": 9.0,
+        "orientation": "north"
       }
     },
     {
@@ -1131,9 +1165,10 @@
       ],
       "metadata": {
         "capacity_mwp": 5.0,
-        "tables": 144,
+        "tables": 136,
         "tilt_deg": 10.0,
-        "pitch_m": 9.0
+        "pitch_m": 9.0,
+        "orientation": "north"
       }
     },
     {
@@ -1421,7 +1456,7 @@
       "color_hex": "#CBD5C0",
       "height_m": 7.5,
       "elevation_m": 0.0,
-      "rotation_deg": 16.1476,
+      "rotation_deg": 196.1476,
       "area_m2": 9839.88,
       "area_ha": 0.984,
       "centroid_xy": [
@@ -1436,20 +1471,20 @@
       ],
       "polygon_xy": [
         [
-          802.448,
-          -155.201
-        ],
-        [
-          906.898,
-          -124.959
-        ],
-        [
           881.732,
           -38.039
         ],
         [
           777.282,
           -68.281
+        ],
+        [
+          802.448,
+          -155.201
+        ],
+        [
+          906.898,
+          -124.959
         ]
       ],
       "metadata": {
@@ -1639,7 +1674,7 @@
       "parent_parcel": "dc_site_1_parcel",
       "layer": "SUBSTATION",
       "color_hex": "#A855F7",
-      "height_m": 14.0,
+      "height_m": 17.64,
       "elevation_m": 0.0,
       "rotation_deg": 16.1476,
       "area_m2": 3456.0,
@@ -1687,7 +1722,7 @@
       "parent_parcel": "dc_site_2_parcel",
       "layer": "SUBSTATION",
       "color_hex": "#A855F7",
-      "height_m": 14.0,
+      "height_m": 17.64,
       "elevation_m": 0.0,
       "rotation_deg": 16.1476,
       "area_m2": 4536.0,
@@ -2087,13 +2122,13 @@
     },
     {
       "id": "campus_storm_fire_basin",
-      "name": "Bacia de Amortecimento Pluvial e Reserva de Incendio",
+      "name": "Bacia Pluvial Coberta (ASA) e Reserva de Incendio RTI",
       "kind": "utility",
       "movable": true,
       "parent_parcel": "dc_site_2_parcel",
       "layer": "CAMPUS_INFRA",
       "color_hex": "#0284C7",
-      "height_m": 1.2,
+      "height_m": 7.75,
       "elevation_m": 0.0,
       "rotation_deg": 16.1476,
       "area_m2": 1536.0,
@@ -2127,7 +2162,8 @@
         ]
       ],
       "metadata": {
-        "role": "stormwater_fire_basin"
+        "role": "stormwater_covered_and_rti",
+        "asa_wildlife_compliant": true
       }
     },
     {
